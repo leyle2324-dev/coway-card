@@ -1522,6 +1522,15 @@
   }
   .mdims .on{color:var(--navy);font-weight:900;}
   .mdims .mm{color:#adbecd;font-weight:700;}
+  /* 프레임 14종 보조 표기: 바닥 → 매트리스 받침면 높이 (2026-11-29) */
+  .mdeck{
+    margin:1px 0 3px;padding:0;
+    font-size:10px;font-weight:700;line-height:1.55;letter-spacing:-.02em;
+    color:#95aaba;font-variant-numeric:tabular-nums;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .mdeck .mdeck-l{color:#a9bcca;font-weight:700;}
+  .mdeck .mdeck-v{color:#4a6478;font-weight:900;}
   @media (prefers-color-scheme: dark){
     .mlab{color:#7d92a6;}
     .mbtn{background:#16232f;border-color:#243446;color:#c3d1de;}
@@ -1530,6 +1539,9 @@
     .mdims{color:#869aac;}
     .mdims .on{color:#8fd0ff;}
     .mdims .mm{color:#6f8496;}
+    .mdeck{color:#869aac;}
+    .mdeck .mdeck-l{color:#7d92a6;}
+    .mdeck .mdeck-v{color:#c3d1de;}
   }
 
   /* ── 제품 검색칸 (2026-11-27 M·R 비교 칸 자리) ── */
@@ -4602,7 +4614,7 @@
 </script>
 
 
-<script src="size-dims-data.js?v=1129a"></script>
+<script src="size-dims-data.js?v=1129b"></script>
 <script src="product-options-data.js?v=1127e"></script>
 <script>
 /* ── 제품 옵션(사이즈·관리유형·약정기간) 선택 → 실렌탈료 즉시 반영 ── */
@@ -4650,6 +4662,15 @@
             pd.appendChild(mm);
             box.appendChild(pd);
           }
+        }
+        // 프레임 14종만: 바닥에서 매트리스 받침면까지 높이 보조 표기
+        var DK = window.SIZDECK && window.SIZDECK[id];
+        if (DK) {
+          var pk = document.createElement('p'); pk.className = 'mdeck';
+          var kl = document.createElement('span'); kl.className = 'mdeck-l'; kl.textContent = '매트리스 받침면 높이';
+          var kv = document.createElement('span'); kv.className = 'mdeck-v'; kv.textContent = DK;
+          pk.appendChild(kl); pk.appendChild(document.createTextNode(' ')); pk.appendChild(kv);
+          box.appendChild(pk);
         }
       }
     });
