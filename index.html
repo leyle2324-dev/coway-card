@@ -1513,11 +1513,23 @@
   .mbtn.is-on:active{background:#0a2238;}
   .mbtn:focus-visible{outline:3px solid #8fd0ff;outline-offset:1px;}
   .mbasis{margin:0;font-size:10.5px;font-weight:700;color:#8ba0b2;letter-spacing:-.01em;}
+  /* 사이즈별 실제 치수 한 줄 (사이즈 칩 바로 아래, 작은 회색 글씨) */
+  .mdims{
+    margin:-1px 0 2px;padding:0;
+    font-size:10px;font-weight:700;line-height:1.55;letter-spacing:-.02em;
+    color:#95aaba;font-variant-numeric:tabular-nums;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  .mdims .on{color:var(--navy);font-weight:900;}
+  .mdims .mm{color:#adbecd;font-weight:700;}
   @media (prefers-color-scheme: dark){
     .mlab{color:#7d92a6;}
     .mbtn{background:#16232f;border-color:#243446;color:#c3d1de;}
     .mbtn.is-on{background:#1b4a75;border-color:#2f6f9f;color:#f2f8ff;}
     .mbasis{color:#8296a8;}
+    .mdims{color:#869aac;}
+    .mdims .on{color:#8fd0ff;}
+    .mdims .mm{color:#6f8496;}
   }
 
   /* ── 제품 검색칸 (2026-11-27 M·R 비교 칸 자리) ── */
@@ -4590,6 +4602,7 @@
 </script>
 
 
+<script src="size-dims-data.js?v=1129a"></script>
 <script src="product-options-data.js?v=1127e"></script>
 <script>
 /* ── 제품 옵션(사이즈·관리유형·약정기간) 선택 → 실렌탈료 즉시 반영 ── */
@@ -4618,6 +4631,27 @@
         wrap.appendChild(b);
       });
       r.appendChild(wrap); box.appendChild(r);
+      // 사이즈 줄 바로 아래: 사이즈별 실제 치수(가로×세로×높이, mm) 한 줄
+      if (row.dim === 'sz') {
+        var D = window.SIZDIM && window.SIZDIM[id];
+        if (D) {
+          var ORDER = ['S', 'SS', 'Q', 'K', 'LK', 'GK'];
+          var keys = ORDER.filter(function (k) { return !!D[k]; });
+          if (keys.length) {
+            var pd = document.createElement('p'); pd.className = 'mdims';
+            keys.forEach(function (k, idx) {
+              if (idx) pd.appendChild(document.createTextNode(' · '));
+              var sp = document.createElement('span');
+              sp.textContent = k + ' ' + D[k];
+              if (k === st.sz) sp.className = 'on';
+              pd.appendChild(sp);
+            });
+            var mm = document.createElement('span'); mm.className = 'mm'; mm.textContent = ' mm';
+            pd.appendChild(mm);
+            box.appendChild(pd);
+          }
+        }
+      }
     });
     var p = document.createElement('p'); p.className = 'mbasis';
     p.textContent = F.basis(id, st) + ' 기준';
