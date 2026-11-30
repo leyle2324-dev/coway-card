@@ -876,10 +876,8 @@
     }
 
     if (!ok && firstBad) {
-      firstBad.focus({ preventScroll: false });
-      if (firstBad === agreeEl) {
-        firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      }
+      firstBad.focus({ preventScroll: true });
+      firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
     return ok;
   }
