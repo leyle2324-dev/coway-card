@@ -366,6 +366,7 @@
     cursor:pointer;
   }
   .submit-inline:active{transform:scale(.99);opacity:.94;}
+  .submit-inline[disabled]{opacity:.72;cursor:default;transform:none;}
 
   .form-note{
     margin:14px 0 0;
@@ -450,6 +451,7 @@
   .btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(14,44,74,.22);}
   .btn-call{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(10,122,194,.24);}
   .btn-ghost{background:#f4f8fb;color:var(--navy);border-color:#d7e5f1;}
+  .done.fail .done-ic{background:#fdecea;}
   .edit-link{
     display:inline-block;
     margin-top:16px;
@@ -542,6 +544,7 @@
     box-shadow:0 8px 22px rgba(0,0,0,.28);
   }
   .callbar button:active{transform:scale(.99);opacity:.92;}
+  .callbar button[disabled]{opacity:.75;cursor:default;}
   body.hide-cta .callbar{
     transform:translateY(120%);
     opacity:0;
@@ -550,26 +553,6 @@
   .callbar{transition:transform .22s ease, opacity .22s ease;}
   body.is-done .callbar{display:none;}
   body.is-done{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
-
-  /* ── 복사 알림 ── */
-  .toast{
-    position:fixed;
-    left:50%;
-    bottom:calc(96px + env(safe-area-inset-bottom));
-    transform:translate(-50%, 12px);
-    z-index:60;
-    padding:11px 18px;
-    border-radius:999px;
-    background:rgba(17,38,60,.96);
-    color:#fff;
-    font-size:14px;
-    font-weight:700;
-    box-shadow:0 10px 26px rgba(0,0,0,.3);
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .18s ease, transform .18s ease;
-  }
-  .toast.show{opacity:1;transform:translate(-50%, 0);}
 
   @media (max-width:359px){
     .hero h1{font-size:27px;}
@@ -690,18 +673,18 @@
     </div>
 
     <button class="submit-inline" type="submit">상담 신청하기</button>
-    <p class="form-note">신청 내용은 문자로 정리되어 문자 앱에 담깁니다.<br>보내기 버튼만 눌러 주시면 접수됩니다.</p>
+    <p class="form-note">신청 내용은 바로 접수되며, 확인 후 연락드립니다.<br>접수가 어려우면 문자·전화로도 보내실 수 있어요.</p>
   </form>
 
   <section class="done" id="done" hidden aria-live="polite">
     <div class="done-ic" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a7ac2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg>
     </div>
-    <h2>신청 내용이<br>문자로 준비됐어요</h2>
-    <p class="lead">문자 앱이 열리면 <b>보내기</b>만 눌러 주세요.<br>확인하는 대로 연락드리겠습니다.</p>
+    <h2>상담 신청이 접수되었어요</h2>
+    <p class="lead">남겨주신 연락처로 확인 후 빠르게 연락드리겠습니다.</p>
 
     <div class="summary">
-      <dl id="summaryList">
+      <dl>
         <dt>희망 품목</dt><dd id="s-items">-</dd>
         <dt>성함</dt><dd id="s-name">-</dd>
         <dt>연락처</dt><dd id="s-phone">-</dd>
@@ -711,19 +694,41 @@
     </div>
 
     <div class="done-actions">
-      <a class="btn btn-primary" id="smsAgain" href="sms:01094228307">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 21l1.9-4.6a8.2 8.2 0 0 1-1-3.9 8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.6 7.4Z"/></svg>
-        문자 다시 열기
-      </a>
-      <a class="btn btn-call" href="tel:01094228307">
+      <a class="btn btn-primary" href="tel:01094228307">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
         010-9422-8307 바로 전화하기
       </a>
-      <button class="btn btn-ghost" type="button" id="copyBtn">신청 내용 복사하기</button>
       <a class="btn btn-ghost" href="index.html">전체 제품 명함 보기</a>
+      <a class="btn btn-ghost" id="smsAgain" href="sms:01094228307">문자로도 바로 보내기</a>
+      <button class="btn btn-ghost" type="button" id="againBtn">추가 신청하기</button>
     </div>
     <button class="edit-link" type="button" id="editBtn">내용 수정하기</button>
-    <p class="fallback">문자 앱이 열리지 않았다면 <b>문자 다시 열기</b>를 눌러 주세요. 문자 발송이 어려우면 전화로 바로 상담받으실 수 있습니다.</p>
+    <p class="fallback">급하시면 전화가 가장 빠릅니다. 문자 발송은 보조 수단이에요.</p>
+  </section>
+
+  <section class="done fail" id="fail" hidden aria-live="polite">
+    <div class="done-ic" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c8403c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.4h.01"/></svg>
+    </div>
+    <h2>신청을 바로 접수하지 못했어요</h2>
+    <p class="lead">일시적인 문제일 수 있어요.<br>아래 <b>문자로 바로 보내기</b>나 <b>전화</b>로 보내 주시면 확인해서 연락드리겠습니다.</p>
+
+    <div class="summary">
+      <dl>
+        <dt>희망 품목</dt><dd id="f-items">-</dd>
+        <dt>성함</dt><dd id="f-name">-</dd>
+        <dt>연락처</dt><dd id="f-phone">-</dd>
+        <dt>희망 시간</dt><dd id="f-time">-</dd>
+        <dt>메모</dt><dd id="f-memo">-</dd>
+      </dl>
+    </div>
+
+    <div class="done-actions">
+      <a class="btn btn-primary" id="smsFallback" href="sms:01094228307">문자로 바로 보내기</a>
+      <a class="btn btn-call" href="tel:01094228307">010-9422-8307 바로 전화하기</a>
+      <button class="btn btn-ghost" type="button" id="retryBtn">다시 시도하기</button>
+    </div>
+    <p class="fallback">문자는 보내기 버튼을 한 번 더 눌러 주세요. 전화가 가장 빠릅니다.</p>
   </section>
 
   <div class="tail">
@@ -743,8 +748,6 @@
   </div>
 </nav>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function () {
   var form = document.getElementById('applyForm');
@@ -760,12 +763,17 @@
   var itemsGroup = document.getElementById('itemsGroup');
   var timeGroup = document.getElementById('timeGroup');
   var doneEl = document.getElementById('done');
+  var failEl = document.getElementById('fail');
   var smsAgain = document.getElementById('smsAgain');
-  var copyBtn = document.getElementById('copyBtn');
+  var smsFallback = document.getElementById('smsFallback');
+  var againBtn = document.getElementById('againBtn');
+  var retryBtn = document.getElementById('retryBtn');
   var editBtn = document.getElementById('editBtn');
-  var toast = document.getElementById('toast');
   var inlineBtn = form.querySelector('.submit-inline');
+  var barBtn = document.querySelector('.callbar button');
   var PHONE = '01094228307';
+  var ENDPOINT = 'https://formsubmit.co/ajax/leyle2324@gmail.com';
+  var submitting = false;
 
   /* 폼 안의 신청 버튼이 보이면 하단 고정 버튼은 겹치지 않게 잠시 내립니다 */
   if (inlineBtn) {
@@ -902,77 +910,166 @@
   }
 
   function fillSummary(body) {
-    document.getElementById('s-items').textContent = selectedItems.length ? selectedItems.join(', ') : '상담 후 결정';
-    document.getElementById('s-name').textContent = nameEl.value.trim();
-    document.getElementById('s-phone').textContent = phoneEl.value;
-    document.getElementById('s-time').textContent = selectedTime || '상관없음';
-    document.getElementById('s-memo').textContent = memoEl.value.trim() || '-';
-    smsAgain.setAttribute('href', smsHref(body));
+    var items = selectedItems.length ? selectedItems.join(', ') : '상담 후 결정';
+    var time = selectedTime || '상관없음';
+    var memo = memoEl.value.trim() || '-';
+    ['s', 'f'].forEach(function (prefix) {
+      var set = function (key, val) {
+        var el = document.getElementById(prefix + '-' + key);
+        if (el) el.textContent = val;
+      };
+      set('items', items);
+      set('name', nameEl.value.trim());
+      set('phone', phoneEl.value);
+      set('time', time);
+      set('memo', memo);
+    });
+    var href = smsHref(body);
+    if (smsAgain) smsAgain.setAttribute('href', href);
+    if (smsFallback) smsFallback.setAttribute('href', href);
   }
 
-  function openSms(href) {
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 접수 시각은 고객 기기 시간대와 무관하게 한국 시간으로 남깁니다 */
+  function nowKST() {
+    var d = new Date();
     try {
-      window.location.href = href;
-    } catch (err) {
-      /* 일부 브라우저는 sms: 이동을 막습니다. 완료 화면에서 다시 열 수 있습니다. */
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(d);
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      if (o.year && o.hour && o.hour !== '24') {
+        return o.year + '-' + o.month + '-' + o.day + ' ' + o.hour + ':' + o.minute + ' (한국시간)';
+      }
+    } catch (err) { /* 아래 계산으로 대체 */ }
+    var k = new Date(d.getTime() + (9 * 60 * 60 * 1000));
+    return k.getUTCFullYear() + '-' + pad2(k.getUTCMonth() + 1) + '-' + pad2(k.getUTCDate()) + ' ' +
+      pad2(k.getUTCHours()) + ':' + pad2(k.getUTCMinutes()) + ' (한국시간)';
+  }
+
+  function buildPayload() {
+    var items = selectedItems.length ? selectedItems.join(', ') : '상담 후 결정';
+    var name = nameEl.value.trim();
+    return {
+      '_subject': '[코웨이 빠른 렌탈 상담] ' + name + '님 (' + items + ')',
+      '_template': 'table',
+      '_captcha': 'false',
+      '희망품목': items,
+      '성함': name,
+      '연락처': phoneEl.value,
+      '희망연락시간': selectedTime || '상관없음',
+      '메모': memoEl.value.trim() || '-',
+      '접수시각': nowKST()
+    };
+  }
+
+  function setLoading(on) {
+    submitting = on;
+    if (inlineBtn) {
+      inlineBtn.disabled = on;
+      inlineBtn.textContent = on ? '접수 중...' : '상담 신청하기';
     }
+    if (barBtn) {
+      barBtn.disabled = on;
+      barBtn.textContent = on ? '접수 중...' : '상담 신청하기';
+    }
+  }
+
+  function showPanel(panel) {
+    form.hidden = true;
+    doneEl.hidden = panel !== doneEl;
+    failEl.hidden = panel !== failEl;
+    document.body.classList.add('is-done');
+    window.scrollTo({ top: Math.max(0, panel.offsetTop - 14), behavior: 'smooth' });
+  }
+
+  function finish(ok) {
+    setLoading(false);
+    showPanel(ok ? doneEl : failEl);
+  }
+
+  function sendApplication() {
+    if (submitting) return;
+    setLoading(true);
+
+    var controller = null;
+    var timer = null;
+    if ('AbortController' in window) {
+      controller = new AbortController();
+      timer = setTimeout(function () { controller.abort(); }, 15000);
+    }
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify(buildPayload()),
+      signal: controller ? controller.signal : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        return { ok: res.ok, status: res.status, text: text };
+      });
+    }).then(function (r) {
+      if (timer) clearTimeout(timer);
+      var data = null;
+      try { data = JSON.parse(r.text); } catch (err) { data = null; }
+      var message = String((data && (data.message || data.Message)) || r.text || '');
+      var success = r.ok && !!data && String(data.success).toLowerCase() !== 'false';
+      /* 아직 활성화되지 않은 폼 등은 접수로 처리하지 않고 문자·전화 안내로 넘깁니다 */
+      if (success && /activat/i.test(message)) success = false;
+      finish(success);
+    }).catch(function () {
+      if (timer) clearTimeout(timer);
+      finish(false);
+    });
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (submitting) return;
     if (!validate()) return;
 
     lastBody = buildBody();
     fillSummary(lastBody);
-    form.hidden = true;
-    doneEl.hidden = false;
-    document.body.classList.add('is-done');
-    window.scrollTo({ top: Math.max(0, doneEl.offsetTop - 14), behavior: 'smooth' });
-
-    /* 문자 앱 호출은 완료 화면을 먼저 그린 뒤 실행 */
-    setTimeout(function () { openSms(smsHref(lastBody)); }, 250);
+    sendApplication();
   });
 
-  editBtn.addEventListener('click', function () {
+  function backToForm(reset) {
     doneEl.hidden = true;
+    failEl.hidden = true;
     form.hidden = false;
     document.body.classList.remove('is-done');
-    window.scrollTo({ top: Math.max(0, form.offsetTop - 14), behavior: 'smooth' });
-    nameEl.focus({ preventScroll: true });
-  });
 
-  var toastTimer = null;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1900);
+    if (reset) {
+      nameEl.value = '';
+      phoneEl.value = '';
+      memoEl.value = '';
+      agreeEl.checked = false;
+      selectedItems = [];
+      selectedTime = '';
+      Array.prototype.forEach.call(itemsGroup.querySelectorAll('.chip'), function (c) {
+        c.setAttribute('aria-pressed', 'false');
+      });
+      Array.prototype.forEach.call(timeGroup.querySelectorAll('.chip'), function (c) {
+        c.setAttribute('aria-pressed', 'false');
+      });
+      hideError(nameEl, nameErr);
+      hideError(phoneEl, phoneErr);
+      agreeErr.hidden = true;
+      nameEl.focus({ preventScroll: true });
+    }
+
+    window.scrollTo({ top: Math.max(0, form.offsetTop - 14), behavior: 'smooth' });
   }
 
-  copyBtn.addEventListener('click', function () {
-    var text = lastBody || buildBody();
-    function fallbackCopy() {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-      document.body.removeChild(ta);
-      showToast(ok ? '신청 내용을 복사했어요' : '복사가 안 되면 문자 다시 열기를 눌러 주세요');
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        showToast('신청 내용을 복사했어요');
-      }).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
-  });
+  if (editBtn) editBtn.addEventListener('click', function () { backToForm(false); });
+  if (retryBtn) retryBtn.addEventListener('click', function () { backToForm(false); });
+  if (againBtn) againBtn.addEventListener('click', function () { backToForm(true); });
 })();
 </script>
 </body>
