@@ -9,44 +9,49 @@
 </head>
 <body>
 <h1>FormSubmit 진단 (임시)</h1>
-<button id="bA" type="button">A: JSON fetch (프리플라이트 있음)</button>
-<button id="bB" type="button">B: text/plain fetch (프리플라이트 없음)</button>
-<form id="fC" action="https://formsubmit.co/leyle2324@gmail.com" method="POST" target="_blank">
+<button id="bE" type="button">E: 다른 사이트 GET (api.github.com/zen)</button>
+<button id="bF" type="button">F: 다른 사이트 POST (httpbin.org/post)</button>
+<button id="bA" type="button">A: FormSubmit JSON fetch</button>
+<button id="bB" type="button">B: FormSubmit text/plain fetch</button>
+<pre id="log"></pre>
+<form id="fC" action="https://formsubmit.co/leyle2324@gmail.com" method="POST" target="_self">
   <input type="hidden" name="_subject" value="[테스트C] 일반 폼 POST">
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
   <input type="hidden" name="성함" value="테스트C 일반폼">
-  <button type="submit">C: 일반 폼 POST (새 탭)</button>
+  <button type="submit">C: 일반 폼 POST (이 탭에서 이동)</button>
 </form>
-<form id="fD" action="https://formsubmit.co/leyle2324@gmail.com" method="POST" target="sink">
-  <input type="hidden" name="_subject" value="[테스트D] 숨은 iframe 폼 POST">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://leyle2324-dev.github.io/coway-card/fs-next.html">
-  <input type="hidden" name="성함" value="테스트D 아이프레임">
-  <button type="submit">D: 숨은 iframe 폼 POST (_next)</button>
-</form>
-<iframe name="sink" style="width:100%;height:120px;border:1px solid #ccc;"></iframe>
-<pre id="log"></pre>
 <script>
 var logEl = document.getElementById('log');
 function log(s) { logEl.textContent += s + '\n'; }
 
-async function attempt(name, opts) {
+async function attempt(name, url, opts) {
   var t0 = Date.now();
   try {
-    var r = await fetch('https://formsubmit.co/ajax/leyle2324@gmail.com', opts);
+    var r = await fetch(url, opts);
     var txt = await r.text();
     log(name + ': ' + (Date.now() - t0) + 'ms status=' + r.status +
         ' acao=' + r.headers.get('access-control-allow-origin') +
-        ' body=' + txt.slice(0, 300).replace(/\s+/g, ' '));
+        ' body=' + txt.slice(0, 200).replace(/\s+/g, ' '));
   } catch (e) {
     log(name + ': ' + (Date.now() - t0) + 'ms ERR ' + e);
   }
 }
 
+document.getElementById('bE').addEventListener('click', function () {
+  attempt('E-github-get', 'https://api.github.com/zen', { method: 'GET' });
+});
+
+document.getElementById('bF').addEventListener('click', function () {
+  attempt('F-httpbin-post', 'https://httpbin.org/post', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"a":1}'
+  });
+});
+
 document.getElementById('bA').addEventListener('click', function () {
-  attempt('A-json', {
+  attempt('A-json', 'https://formsubmit.co/ajax/leyle2324@gmail.com', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({ 성함: '테스트A json fetch' })
@@ -54,7 +59,7 @@ document.getElementById('bA').addEventListener('click', function () {
 });
 
 document.getElementById('bB').addEventListener('click', function () {
-  attempt('B-textplain', {
+  attempt('B-textplain', 'https://formsubmit.co/ajax/leyle2324@gmail.com', {
     method: 'POST',
     body: JSON.stringify({ 성함: '테스트B textplain' })
   });
