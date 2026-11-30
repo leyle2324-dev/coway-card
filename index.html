@@ -1522,6 +1522,24 @@
   }
   .mdims .on{color:var(--navy);font-weight:900;}
   .mdims .mm{color:#adbecd;font-weight:700;}
+  /* 얼음정수기 얼음 스펙 한 줄 (2026-11-30): 공식몰 스펙 '탱크용량(얼음)' + '일제빙량' 기준 */
+  .pspec{
+    margin:5px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;
+    font-size:10.5px;font-weight:700;letter-spacing:-.02em;
+    color:#4a6478;font-variant-numeric:tabular-nums;
+    line-height:1.4;word-break:keep-all;
+  }
+  .pspec span{
+    display:inline-flex;align-items:center;gap:4px;
+    padding:2px 6px;border-radius:6px;
+    background:#f2f7fc;border:1px solid #dbe8f4;
+  }
+  .pspec b{font-weight:900;color:#3d6b93;}
+  @media (prefers-color-scheme: dark){
+    .pspec{color:#b9c7d5;}
+    .pspec span{background:#132231;border-color:#243446;}
+    .pspec b{color:#8ccbf7;}
+  }
   /* 프레임 14종 보조 표기: 바닥 → 매트리스 받침면 높이 (2026-11-29) */
   .mdeck{
     margin:1px 0 3px;padding:0;
@@ -1845,6 +1863,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1544&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">카페 얼음정수기</a></p>
           <p class="pmeta"><span class="pmodel">CHPCI-8400N_WT</span></p>
           <p class="pdesc">물·얼음·커피를 단 하나의 정수기로</p>
+          <p class="pspec"><span><b>얼음 저장</b> 0.75kg</span><span><b>일일 제빙</b> 5.1kg</span></p>
           <div class="mopts" data-mid="1544"></div>
           <div class="prow">
             <p class="pprice"><s>월 59,900원</s> <b>월 53,900원</b></p>
@@ -1881,6 +1900,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1427&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이스 스탠드 3.0</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-5820L</span></p>
           <p class="pdesc">사이즈는 슬림하게, 얼음은 여유롭게</p>
+          <p class="pspec"><span><b>얼음 저장</b> 3.0kg</span><span><b>일일 제빙</b> 13.6kg</span></p>
           <div class="mopts" data-mid="1427"></div>
           <div class="prow">
             <p class="pprice"><s>월 57,400원</s> <b>월 53,400원</b></p>
@@ -1917,6 +1937,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1370&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이스 스탠드 5.2</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-5830L</span></p>
           <p class="pdesc">국내 최대 얼음 용량에 에너지 효율까지 스탠드형 얼음정수기의 기준을 업그레이드하다.</p>
+          <p class="pspec"><span><b>얼음 저장</b> 5.2kg</span><span><b>일일 제빙</b> 20kg</span></p>
           <div class="mopts" data-mid="1370"></div>
           <div class="prow">
             <p class="pprice"><s>월 65,900원</s> <b>월 58,900원</b></p>
@@ -1971,6 +1992,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1288&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이콘 얼음정수기 맥스</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-7420N</span><span class="pbadge">12개월 반값</span></p>
           <p class="pdesc">하루 종일 풍부한 국내 최대 얼음양</p>
+          <p class="pspec"><span><b>얼음 저장</b> 2.1kg</span><span><b>일일 제빙</b> 5.3kg</span></p>
           <div class="mopts" data-mid="1288"></div>
           <div class="prow">
             <p class="pprice"><s>월 54,900원</s> <b>월 48,900원</b></p>
@@ -1989,6 +2011,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1272&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이콘 얼음정수기 스탠다드</a></p>
           <p class="pmeta"><span class="pmodel">CPI-7410N</span><span class="pbadge">12개월 반값</span></p>
           <p class="pdesc">온가족이 자주 써도 부족함 없는1.1kg 대용량 얼음</p>
+          <p class="pspec"><span><b>얼음 저장</b> 1.1kg</span><span><b>일일 제빙</b> 4.6kg</span></p>
           <div class="mopts" data-mid="1272"></div>
           <div class="prow">
             <p class="pprice"><s>월 47,900원</s> <b>월 41,900원</b></p>
@@ -2007,6 +2030,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1527&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이콘 얼음정수기 미니</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-7430N</span><span class="pbadge">12개월 반값</span></p>
           <p class="pdesc">좁은 주방에도 부담없이 설치 가능한 컴팩트 사이즈</p>
+          <p class="pspec"><span><b>얼음 저장</b> 0.42kg</span><span><b>일일 제빙</b> 4.1kg</span></p>
           <div class="mopts" data-mid="1527"></div>
           <div class="prow">
             <p class="pprice"><s>월 46,900원</s> <b>월 40,900원</b></p>
@@ -2061,6 +2085,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1220&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">엘리트 얼음정수기 RO</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-7521L</span><span class="pbadge">12개월 반값</span></p>
           <p class="pdesc">깨끗하게 걸러 맛있는 물과 얼음</p>
+          <p class="pspec"><span><b>얼음 저장</b> 0.7kg</span><span><b>일일 제빙</b> 4.9kg</span></p>
           <div class="mopts" data-mid="1220"></div>
           <div class="prow">
             <p class="pprice"><s>월 45,400원</s> <b>월 40,400원</b></p>
@@ -2079,6 +2104,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1148&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이콘 얼음정수기 오리지널</a></p>
           <p class="pmeta"><span class="pmodel">CPI-7400N</span><span class="pbadge">12개월 반값</span></p>
           <p class="pdesc">콤팩트한 사이즈에 용량과 온도는 더 세밀하게</p>
+          <p class="pspec"><span><b>얼음 저장</b> 0.74kg</span><span><b>일일 제빙</b> 5.4kg</span></p>
           <div class="mopts" data-mid="1148"></div>
           <div class="prow">
             <p class="pprice"><s>월 47,400원</s> <b>월 41,400원</b></p>
@@ -2151,6 +2177,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=1010&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이스 스탠드 3.8</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-5810L</span></p>
           <p class="pdesc">냉수도 얼음도 풍부하게 !</p>
+          <p class="pspec"><span><b>얼음 저장</b> 3.8kg</span><span><b>일일 제빙</b> 10.3kg</span></p>
           <div class="mopts" data-mid="1010"></div>
           <div class="prow">
             <p class="pprice"><s>월 62,900원</s> <b>월 55,900원</b></p>
@@ -2259,6 +2286,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=3&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">AIS(아이스) 3.0</a></p>
           <p class="pmeta"><span class="pmodel">CPI-7511L</span><span class="pbadge">12개월 반값</span></p>
           <p class="pdesc">듀얼 냉각으로 얼음도 냉수도 풍부하게</p>
+          <p class="pspec"><span><b>얼음 저장</b> 0.7kg</span></p>
           <div class="mopts" data-mid="3"></div>
           <div class="prow">
             <p class="pprice"><s>월 43,400원</s> <b>월 38,400원</b></p>
@@ -2277,6 +2305,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=87&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">AIS(아이스) 3.0 스파클링</a></p>
           <p class="pmeta"><span class="pmodel">CPSI-8510L</span><span class="pbadge">9개월 반값</span></p>
           <p class="pdesc">짜릿한 탄산수와 풍부한 얼음</p>
+          <p class="pspec"><span><b>얼음 저장</b> 0.6kg</span></p>
           <div class="mopts" data-mid="87"></div>
           <div class="prow">
             <p class="pprice"><s>월 51,900원</s> <b>월 48,900원</b></p>
@@ -2331,6 +2360,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=2&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이스 스탠드</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-5801L</span></p>
           <p class="pdesc">3kg 대용량 스탠드 얼음 정수기</p>
+          <p class="pspec"><span><b>얼음 저장</b> 3.0kg</span><span><b>일일 제빙</b> 6.8kg</span></p>
           <div class="mopts" data-mid="2"></div>
           <div class="prow">
             <p class="pprice"><s>월 59,900원</s> <b>월 55,900원</b></p>
@@ -2349,6 +2379,7 @@
           <p class="pname"><a href="https://www.coway.com/product/detail?prdno=100&cw_namecard_id=duajampk&openTab=2" target="_blank" rel="noopener">아이스 스탠드 1.0</a></p>
           <p class="pmeta"><span class="pmodel">CHPI-620L</span></p>
           <p class="pdesc">1kg 중소형 스탠드 얼음 정수기</p>
+          <p class="pspec"><span><b>얼음 저장</b> 1.0kg</span><span><b>일일 제빙</b> 7.5kg</span></p>
           <div class="mopts" data-mid="100"></div>
           <div class="prow">
             <p class="pprice"><s>월 52,900원</s> <b>월 48,900원</b></p>
