@@ -81,26 +81,24 @@
   }
   .hero-media{
     position:relative;
-    height:300px;
-    background:#0a2036;
+    height:278px;
+    background:#0d2133;
   }
   .hero-media img{
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:center 42%;
+    object-position:center;
     display:block;
   }
   .hero-media::after{
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(180deg, rgba(10,32,54,.10) 0%, rgba(10,32,54,0) 34%, rgba(9,28,46,.62) 72%, var(--page) 100%);
+    background:linear-gradient(180deg, rgba(10,32,54,.06) 0%, rgba(10,32,54,0) 55%, rgba(11,26,41,.86) 100%);
   }
   .hero-body{
-    position:absolute;
-    left:0;right:0;bottom:0;
-    padding:0 20px 20px;
+    padding:16px 20px 18px;
   }
   .badge{
     display:inline-flex;
@@ -474,23 +472,28 @@
 
   /* ── 하단 안내 ── */
   .tail{
-    margin:22px 20px 0;
-    text-align:center;
+    margin:24px 20px 0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
   }
   .tail .back-link{
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:7px;
-    min-height:48px;
-    margin:0 auto;
-    font-size:15px;
+    min-height:46px;
+    padding:0 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.16);
+    font-size:14.5px;
     font-weight:700;
-    color:#cfe2f2;
+    color:#d8e8f6;
     text-decoration:none;
-    border-bottom:1px solid rgba(207,226,242,.35);
-    padding:0 4px;
   }
+  .tail .back-link:active{background:rgba(255,255,255,.1);}
   .tail p{
     margin:10px 0 0;
     font-size:13px;
@@ -539,6 +542,12 @@
     box-shadow:0 8px 22px rgba(0,0,0,.28);
   }
   .callbar button:active{transform:scale(.99);opacity:.92;}
+  body.hide-cta .callbar{
+    transform:translateY(120%);
+    opacity:0;
+    pointer-events:none;
+  }
+  .callbar{transition:transform .22s ease, opacity .22s ease;}
   body.is-done .callbar{display:none;}
   body.is-done{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
 
@@ -755,7 +764,22 @@
   var copyBtn = document.getElementById('copyBtn');
   var editBtn = document.getElementById('editBtn');
   var toast = document.getElementById('toast');
+  var inlineBtn = form.querySelector('.submit-inline');
   var PHONE = '01094228307';
+
+  /* 폼 안의 신청 버튼이 보이면 하단 고정 버튼은 겹치지 않게 잠시 내립니다 */
+  if (inlineBtn) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          document.body.classList.toggle('hide-cta', en.isIntersecting);
+        });
+      }, { threshold: 0 }).observe(inlineBtn);
+    }
+    inlineBtn.addEventListener('click', function () {
+      document.body.classList.remove('hide-cta');
+    });
+  }
 
   var selectedItems = [];
   var selectedTime = '';
@@ -905,7 +929,7 @@
     form.hidden = true;
     doneEl.hidden = false;
     document.body.classList.add('is-done');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: Math.max(0, doneEl.offsetTop - 14), behavior: 'smooth' });
 
     /* 문자 앱 호출은 완료 화면을 먼저 그린 뒤 실행 */
     setTimeout(function () { openSms(smsHref(lastBody)); }, 250);
@@ -915,7 +939,7 @@
     doneEl.hidden = true;
     form.hidden = false;
     document.body.classList.remove('is-done');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: Math.max(0, form.offsetTop - 14), behavior: 'smooth' });
     nameEl.focus({ preventScroll: true });
   });
 
