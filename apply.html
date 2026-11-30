@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0a2036">
+<title>빠른 렌탈 상담 신청 | 코웨이</title>
+<meta name="description" content="코웨이 렌탈 상담 신청 페이지입니다. 희망 품목과 연락처를 남겨 주시면 제휴카드·세트할인을 반영한 맞춤 견적과 설치 일정을 안내해 드립니다. 상담 010-9422-8307.">
+<meta property="og:title" content="빠른 렌탈 상담 신청 · 코웨이">
+<meta property="og:description" content="희망 품목과 연락처만 남겨 주세요. 맞춤 견적과 설치 일정을 안내해 드립니다.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/berex-apply-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --navy:#0e2c4a;
+    --navy-deep:#0a2036;
+    --page:#0b1a29;
+    --navy-soft:#1b4a75;
+    --accent:#0a7ac2;
+    --accent-soft:#e6f2fb;
+    --ink:#14212e;
+    --muted:#5e6f80;
+    --line:#e3e9f0;
+    --card:#ffffff;
+    --radius:18px;
+    --bar-h:86px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--page);
+    color:#eaf2f9;
+    font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+    padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit;}
+  img{max-width:100%;}
+  .wrap{max-width:520px;margin:0 auto;}
+
+  /* ── 상단 이동 줄 ── */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:calc(12px + env(safe-area-inset-top)) 18px 10px;
+  }
+  .topbar a{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:40px;
+    font-size:14.5px;
+    font-weight:600;
+    color:#b9d3e8;
+    text-decoration:none;
+  }
+  .topbar .brand{
+    font-size:13px;
+    letter-spacing:.12em;
+    color:rgba(233,243,251,.55);
+    font-weight:700;
+  }
+
+  /* ── 히어로 ── */
+  .hero{
+    position:relative;
+    margin:0 0 0;
+    border-radius:0 0 24px 24px;
+    overflow:hidden;
+    background:#0a2036;
+  }
+  .hero-media{
+    position:relative;
+    height:300px;
+    background:#0a2036;
+  }
+  .hero-media img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 42%;
+    display:block;
+  }
+  .hero-media::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(10,32,54,.10) 0%, rgba(10,32,54,0) 34%, rgba(9,28,46,.62) 72%, var(--page) 100%);
+  }
+  .hero-body{
+    position:absolute;
+    left:0;right:0;bottom:0;
+    padding:0 20px 20px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    margin:0 0 10px;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(10,122,194,.9);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.01em;
+    box-shadow:0 4px 14px rgba(0,0,0,.22);
+  }
+  .badge svg{flex:0 0 auto;}
+  .hero h1{
+    margin:0;
+    font-size:31px;
+    line-height:1.24;
+    font-weight:800;
+    letter-spacing:-.01em;
+    color:#fff;
+    text-shadow:0 2px 14px rgba(4,16,28,.45);
+  }
+  .hero-sub{
+    margin:9px 0 0;
+    font-size:14.5px;
+    line-height:1.55;
+    color:rgba(233,243,251,.86);
+  }
+
+  /* ── 핵심 안내 ── */
+  .points{
+    padding:22px 20px 4px;
+    display:grid;
+    gap:14px;
+  }
+  .point{
+    display:flex;
+    align-items:flex-start;
+    gap:13px;
+  }
+  .point .num{
+    flex:0 0 auto;
+    width:30px;height:30px;
+    margin-top:1px;
+    border-radius:50%;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.20);
+    color:#fff;
+    font-size:14.5px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .point b{
+    display:block;
+    font-size:17px;
+    line-height:1.4;
+    color:#fff;
+    letter-spacing:-.005em;
+  }
+  .point p{
+    margin:3px 0 0;
+    font-size:14px;
+    line-height:1.55;
+    color:rgba(214,230,243,.72);
+  }
+
+  /* ── 신청 폼 ── */
+  form.card{
+    margin:20px 16px 0;
+    background:var(--card);
+    color:var(--ink);
+    border-radius:22px;
+    padding:22px 18px 20px;
+    box-shadow:0 18px 44px rgba(0,0,0,.34);
+  }
+  .form-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:10px;
+    margin:0 0 4px;
+  }
+  .form-head h2{
+    margin:0;
+    font-size:18px;
+    font-weight:800;
+    color:var(--navy);
+    letter-spacing:-.01em;
+  }
+  .form-head span{
+    font-size:12px;
+    color:var(--muted);
+  }
+  .field{
+    margin-top:20px;
+  }
+  .field:first-of-type{margin-top:16px;}
+  .field > label,
+  .field > .flabel{
+    display:block;
+    margin:0 0 8px;
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--navy);
+  }
+  .flabel .opt{
+    font-weight:500;
+    color:#8695a3;
+    font-size:12.5px;
+    margin-left:4px;
+  }
+  .req{
+    color:var(--accent);
+    font-weight:800;
+    margin-left:1px;
+  }
+
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .chip{
+    appearance:none;
+    -webkit-appearance:none;
+    cursor:pointer;
+    min-height:44px;
+    padding:0 14px;
+    border-radius:12px;
+    background:#f6f9fc;
+    border:1.5px solid var(--line);
+    color:#2a3a4a;
+    font-size:15px;
+    font-weight:600;
+    font-family:inherit;
+    line-height:1.2;
+    transition:background .12s ease, border-color .12s ease, color .12s ease, transform .1s ease;
+  }
+  .chip:active{transform:scale(.97);}
+  .chip[aria-pressed="true"]{
+    background:var(--navy);
+    border-color:var(--navy);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(14,44,74,.20);
+  }
+  .chip[aria-pressed="true"]::before{
+    content:"✓";
+    margin-right:6px;
+    font-weight:800;
+  }
+  .chip:focus-visible{outline:3px solid #9dd3f7;outline-offset:2px;}
+
+  input[type="text"],
+  input[type="tel"],
+  textarea{
+    width:100%;
+    min-height:52px;
+    padding:13px 14px;
+    border-radius:13px;
+    border:1.5px solid var(--line);
+    background:#fbfdff;
+    color:var(--ink);
+    font-size:16.5px;
+    font-family:inherit;
+    line-height:1.4;
+    transition:border-color .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  input::placeholder, textarea::placeholder{color:#9aa8b6;font-size:15px;}
+  input:focus, textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(10,122,194,.12);
+  }
+  textarea{
+    min-height:92px;
+    resize:vertical;
+  }
+  input[aria-invalid="true"], textarea[aria-invalid="true"]{
+    border-color:#d9534f;
+    background:#fff8f8;
+  }
+  input[type="tel"]{font-variant-numeric:tabular-nums;letter-spacing:.02em;}
+
+  .err{
+    margin:7px 0 0;
+    font-size:13px;
+    font-weight:600;
+    color:#c8403c;
+  }
+  .err[hidden]{display:none;}
+
+  .consent{
+    margin-top:22px;
+    padding:14px;
+    border-radius:14px;
+    background:#f4f8fb;
+    border:1px solid var(--line);
+  }
+  .consent-row{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+  }
+  .consent-row input[type="checkbox"]{
+    flex:0 0 auto;
+    width:22px;height:22px;
+    margin:1px 0 0;
+    accent-color:var(--navy);
+    cursor:pointer;
+  }
+  .consent-row label{
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.45;
+    cursor:pointer;
+  }
+  .consent-row label em{font-style:normal;color:#8695a3;font-weight:500;font-size:13px;}
+  .consent details{margin:10px 0 0 32px;}
+  .consent summary{
+    font-size:13px;
+    font-weight:600;
+    color:#4a6b87;
+    cursor:pointer;
+    list-style:none;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+  }
+  .consent summary::-webkit-details-marker{display:none;}
+  .consent summary::after{content:"▾";font-size:11px;transform:translateY(-1px);}
+  .consent details[open] summary::after{content:"▴";}
+  .consent dl{
+    margin:10px 0 0;
+    padding:12px 13px;
+    border-radius:11px;
+    background:#fff;
+    border:1px solid var(--line);
+    font-size:12.8px;
+    line-height:1.6;
+    color:#4c5c6c;
+  }
+  .consent dt{font-weight:700;color:var(--navy);margin-top:7px;}
+  .consent dt:first-child{margin-top:0;}
+  .consent dd{margin:1px 0 0;}
+
+  .submit-inline{
+    width:100%;
+    min-height:56px;
+    margin-top:20px;
+    border:none;
+    border-radius:15px;
+    background:var(--navy);
+    color:#fff;
+    font-size:18px;
+    font-weight:800;
+    font-family:inherit;
+    letter-spacing:-.01em;
+    cursor:pointer;
+  }
+  .submit-inline:active{transform:scale(.99);opacity:.94;}
+
+  .form-note{
+    margin:14px 0 0;
+    font-size:12.5px;
+    line-height:1.55;
+    color:#8695a3;
+    text-align:center;
+  }
+
+  /* ── 신청 완료 화면 ── */
+  .done{
+    margin:20px 16px 0;
+    background:#fff;
+    color:var(--ink);
+    border-radius:22px;
+    padding:26px 20px 22px;
+    box-shadow:0 18px 44px rgba(0,0,0,.34);
+    text-align:center;
+  }
+  .done[hidden]{display:none;}
+  .done-ic{
+    width:64px;height:64px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    background:var(--accent-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .done h2{
+    margin:0;
+    font-size:22px;
+    font-weight:800;
+    line-height:1.35;
+    color:var(--navy);
+    letter-spacing:-.01em;
+  }
+  .done .lead{
+    margin:9px 0 0;
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .done .lead b{color:#2a3a4a;}
+  .summary{
+    margin:18px 0 0;
+    padding:14px 15px;
+    border-radius:14px;
+    background:#f4f8fb;
+    border:1px solid var(--line);
+    text-align:left;
+    font-size:14px;
+    line-height:1.65;
+    color:#33465a;
+  }
+  .summary dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;}
+  .summary dt{color:#7d8d9c;font-weight:600;white-space:nowrap;}
+  .summary dd{margin:0;font-weight:600;color:#22303e;word-break:break-all;}
+  .done-actions{
+    margin:18px 0 0;
+    display:grid;
+    gap:9px;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:54px;
+    padding:0 16px;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:800;
+    font-family:inherit;
+    text-decoration:none;
+    text-align:center;
+    border:1.5px solid transparent;
+    cursor:pointer;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.985);opacity:.92;}
+  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(14,44,74,.22);}
+  .btn-call{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(10,122,194,.24);}
+  .btn-ghost{background:#f4f8fb;color:var(--navy);border-color:#d7e5f1;}
+  .edit-link{
+    display:inline-block;
+    margin-top:16px;
+    padding:6px;
+    font-size:14px;
+    font-weight:600;
+    color:#6d8298;
+    text-decoration:underline;
+    background:none;
+    border:none;
+    font-family:inherit;
+    cursor:pointer;
+  }
+  .fallback{
+    margin:12px 0 0;
+    font-size:12.5px;
+    line-height:1.55;
+    color:#8695a3;
+  }
+
+  /* ── 하단 안내 ── */
+  .tail{
+    margin:22px 20px 0;
+    text-align:center;
+  }
+  .tail .back-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    min-height:48px;
+    margin:0 auto;
+    font-size:15px;
+    font-weight:700;
+    color:#cfe2f2;
+    text-decoration:none;
+    border-bottom:1px solid rgba(207,226,242,.35);
+    padding:0 4px;
+  }
+  .tail p{
+    margin:10px 0 0;
+    font-size:13px;
+    line-height:1.6;
+    color:rgba(206,225,241,.55);
+  }
+  .tail p a{color:rgba(233,243,251,.9);text-decoration:none;font-variant-numeric:tabular-nums;}
+
+  footer.foot{
+    margin:26px 20px 0;
+    padding:18px 0 30px;
+    border-top:1px solid rgba(255,255,255,.09);
+    text-align:center;
+  }
+  footer.foot p{
+    margin:0;
+    font-size:12px;
+    line-height:1.65;
+    color:rgba(206,225,241,.45);
+  }
+
+  /* ── 하단 고정 CTA ── */
+  .callbar{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:40;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(9,23,38,.92);
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.08);
+  }
+  .callbar-inner{max-width:520px;margin:0 auto;}
+  .callbar button{
+    width:100%;
+    min-height:58px;
+    border:none;
+    border-radius:15px;
+    background:#fff;
+    color:var(--navy);
+    font-size:18.5px;
+    font-weight:800;
+    font-family:inherit;
+    letter-spacing:-.01em;
+    cursor:pointer;
+    box-shadow:0 8px 22px rgba(0,0,0,.28);
+  }
+  .callbar button:active{transform:scale(.99);opacity:.92;}
+  body.is-done .callbar{display:none;}
+  body.is-done{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
+
+  /* ── 복사 알림 ── */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(96px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 12px);
+    z-index:60;
+    padding:11px 18px;
+    border-radius:999px;
+    background:rgba(17,38,60,.96);
+    color:#fff;
+    font-size:14px;
+    font-weight:700;
+    box-shadow:0 10px 26px rgba(0,0,0,.3);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .18s ease, transform .18s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0);}
+
+  @media (max-width:359px){
+    .hero h1{font-size:27px;}
+    .chip{padding:0 12px;font-size:14px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <a href="index.html" aria-label="전체 제품 명함으로 돌아가기">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg>
+      전체 제품 보기
+    </a>
+    <span class="brand">COWAY</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-media">
+      <img src="img/berex-apply-hero.jpg" alt="BEREX 침대가 놓인 밝은 침실" width="1400" height="626" fetchpriority="high" decoding="async">
+    </div>
+    <div class="hero-body">
+      <p class="badge">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 12.5 5 5L20 6.5"/></svg>
+        코웨이 공식 렌탈 상담 · 맞춤 견적
+      </p>
+      <h1>빠른 렌탈 상담 신청</h1>
+      <p class="hero-sub">희망 품목과 연락처만 남겨 주세요.<br>확인하고 바로 연락드리겠습니다.</p>
+    </div>
+  </header>
+
+  <section class="points" aria-label="상담 안내">
+    <div class="point">
+      <span class="num" aria-hidden="true">1</span>
+      <div>
+        <b>제휴카드 · 세트할인 맞춤 견적 안내</b>
+        <p>제휴카드 청구할인과 세트 구성 할인까지 반영해 실제 월 렌탈료를 정리해 드립니다.</p>
+      </div>
+    </div>
+    <div class="point">
+      <span class="num" aria-hidden="true">2</span>
+      <div>
+        <b>빠른 설치 일정 및 진행 안내</b>
+        <p>설치 가능한 날짜와 진행 순서를 함께 확인해 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <form class="card" id="applyForm" novalidate>
+    <div class="form-head">
+      <h2>상담 신청서</h2>
+      <span>약 30초</span>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="itemsLabel">희망 품목 <span class="opt">여러 개 선택 가능</span></span>
+      <div class="chips" role="group" aria-labelledby="itemsLabel" id="itemsGroup">
+        <button type="button" class="chip" aria-pressed="false" data-item="침대/매트리스">침대/매트리스</button>
+        <button type="button" class="chip" aria-pressed="false" data-item="정수기">정수기</button>
+        <button type="button" class="chip" aria-pressed="false" data-item="공기청정기">공기청정기</button>
+        <button type="button" class="chip" aria-pressed="false" data-item="비데">비데</button>
+        <button type="button" class="chip" aria-pressed="false" data-item="안마의자">안마의자</button>
+        <button type="button" class="chip" aria-pressed="false" data-item="인덕션·기타">인덕션·기타</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="name">성함<span class="req" aria-hidden="true">*</span></label>
+      <input type="text" id="name" name="name" placeholder="예: 김코웨" autocomplete="name" enterkeyhint="next" required aria-describedby="nameErr">
+      <p class="err" id="nameErr" role="alert" hidden>성함을 입력해 주세요.</p>
+    </div>
+
+    <div class="field">
+      <label for="phone">연락처<span class="req" aria-hidden="true">*</span></label>
+      <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" enterkeyhint="next" maxlength="13" required aria-describedby="phoneErr">
+      <p class="err" id="phoneErr" role="alert" hidden>연락 가능한 번호를 정확히 입력해 주세요.</p>
+    </div>
+
+    <div class="field">
+      <span class="flabel" id="timeLabel">희망 연락 시간 <span class="opt">선택</span></span>
+      <div class="chips" role="group" aria-labelledby="timeLabel" id="timeGroup">
+        <button type="button" class="chip" aria-pressed="false" data-time="언제든 가능">언제든 가능</button>
+        <button type="button" class="chip" aria-pressed="false" data-time="오전 (09~12시)">오전 (09~12시)</button>
+        <button type="button" class="chip" aria-pressed="false" data-time="오후 (12~18시)">오후 (12~18시)</button>
+        <button type="button" class="chip" aria-pressed="false" data-time="저녁 (18~21시)">저녁 (18~21시)</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="memo">간단 메모 <span class="opt">선택</span></label>
+      <textarea id="memo" name="memo" placeholder="예: 퀸 사이즈 희망, 이번 주 설치 가능할까요? (설치 지역도 함께 적어 주시면 좋아요)" maxlength="300"></textarea>
+    </div>
+
+    <div class="consent">
+      <div class="consent-row">
+        <input type="checkbox" id="agree" name="agree" required aria-describedby="agreeErr">
+        <label for="agree">개인정보 수집·이용에 동의합니다. <em>(필수)</em></label>
+      </div>
+      <details>
+        <summary>수집 항목·목적 보기</summary>
+        <dl>
+          <dt>수집 목적</dt>
+          <dd>렌탈 상담, 맞춤 견적 및 설치 일정 안내</dd>
+          <dt>수집 항목</dt>
+          <dd>성함, 연락처, 희망 품목, 희망 연락 시간, 메모(입력한 경우)</dd>
+          <dt>보유 기간</dt>
+          <dd>상담 목적을 다한 뒤 지체 없이 파기합니다.</dd>
+          <dt>동의 거부</dt>
+          <dd>동의하지 않으실 수 있으나, 이 경우 상담 신청이 어렵습니다.</dd>
+        </dl>
+      </details>
+      <p class="err" id="agreeErr" role="alert" hidden>개인정보 수집·이용에 동의해 주세요.</p>
+    </div>
+
+    <button class="submit-inline" type="submit">상담 신청하기</button>
+    <p class="form-note">신청 내용은 문자로 정리되어 문자 앱에 담깁니다.<br>보내기 버튼만 눌러 주시면 접수됩니다.</p>
+  </form>
+
+  <section class="done" id="done" hidden aria-live="polite">
+    <div class="done-ic" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0a7ac2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg>
+    </div>
+    <h2>신청 내용이<br>문자로 준비됐어요</h2>
+    <p class="lead">문자 앱이 열리면 <b>보내기</b>만 눌러 주세요.<br>확인하는 대로 연락드리겠습니다.</p>
+
+    <div class="summary">
+      <dl id="summaryList">
+        <dt>희망 품목</dt><dd id="s-items">-</dd>
+        <dt>성함</dt><dd id="s-name">-</dd>
+        <dt>연락처</dt><dd id="s-phone">-</dd>
+        <dt>희망 시간</dt><dd id="s-time">-</dd>
+        <dt>메모</dt><dd id="s-memo">-</dd>
+      </dl>
+    </div>
+
+    <div class="done-actions">
+      <a class="btn btn-primary" id="smsAgain" href="sms:01094228307">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.9 9.9 0 0 1-3.8-.8L3 21l1.9-4.6a8.2 8.2 0 0 1-1-3.9 8.4 8.4 0 0 1 8.5-8.4 8.4 8.4 0 0 1 8.6 7.4Z"/></svg>
+        문자 다시 열기
+      </a>
+      <a class="btn btn-call" href="tel:01094228307">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.6a16 16 0 0 0 6.4 6.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>
+        010-9422-8307 바로 전화하기
+      </a>
+      <button class="btn btn-ghost" type="button" id="copyBtn">신청 내용 복사하기</button>
+      <a class="btn btn-ghost" href="index.html">전체 제품 명함 보기</a>
+    </div>
+    <button class="edit-link" type="button" id="editBtn">내용 수정하기</button>
+    <p class="fallback">문자 앱이 열리지 않았다면 <b>문자 다시 열기</b>를 눌러 주세요. 문자 발송이 어려우면 전화로 바로 상담받으실 수 있습니다.</p>
+  </section>
+
+  <div class="tail">
+    <a class="back-link" href="index.html">전체 제품 · 렌탈료 한눈에 보기 →</a>
+    <p>전화 상담 <a href="tel:01094228307">010-9422-8307</a></p>
+  </div>
+
+  <footer class="foot">
+    <p>이 페이지는 코웨이 제품 렌탈 상담을 위해 만든 안내 페이지입니다.<br>렌탈 조건과 설치 가능 여부는 상담할 때 확인해 드립니다.</p>
+  </footer>
+
+</div>
+
+<nav class="callbar" aria-label="상담 신청">
+  <div class="callbar-inner">
+    <button type="submit" form="applyForm">상담 신청하기</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var form = document.getElementById('applyForm');
+  if (!form) return;
+
+  var nameEl = document.getElementById('name');
+  var phoneEl = document.getElementById('phone');
+  var memoEl = document.getElementById('memo');
+  var agreeEl = document.getElementById('agree');
+  var nameErr = document.getElementById('nameErr');
+  var phoneErr = document.getElementById('phoneErr');
+  var agreeErr = document.getElementById('agreeErr');
+  var itemsGroup = document.getElementById('itemsGroup');
+  var timeGroup = document.getElementById('timeGroup');
+  var doneEl = document.getElementById('done');
+  var smsAgain = document.getElementById('smsAgain');
+  var copyBtn = document.getElementById('copyBtn');
+  var editBtn = document.getElementById('editBtn');
+  var toast = document.getElementById('toast');
+  var PHONE = '01094228307';
+
+  var selectedItems = [];
+  var selectedTime = '';
+  var lastBody = '';
+
+  /* 품목 칩: 다중 선택 */
+  itemsGroup.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    var item = chip.getAttribute('data-item');
+    var pressed = chip.getAttribute('aria-pressed') === 'true';
+    chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+    var idx = selectedItems.indexOf(item);
+    if (pressed) {
+      if (idx > -1) selectedItems.splice(idx, 1);
+    } else if (idx === -1) {
+      selectedItems.push(item);
+    }
+  });
+
+  /* 연락 시간 칩: 하나만 선택 */
+  timeGroup.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (!chip) return;
+    var time = chip.getAttribute('data-time');
+    var wasPressed = chip.getAttribute('aria-pressed') === 'true';
+    Array.prototype.forEach.call(timeGroup.querySelectorAll('.chip'), function (c) {
+      c.setAttribute('aria-pressed', 'false');
+    });
+    if (wasPressed) {
+      selectedTime = '';
+    } else {
+      chip.setAttribute('aria-pressed', 'true');
+      selectedTime = time;
+    }
+  });
+
+  /* 연락처 자동 하이픈 */
+  phoneEl.addEventListener('input', function () {
+    var d = phoneEl.value.replace(/[^0-9]/g, '').slice(0, 11);
+    var out = d;
+    if (d.length > 3 && d.length <= 7) {
+      out = d.slice(0, 3) + '-' + d.slice(3);
+    } else if (d.length > 7) {
+      out = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    }
+    phoneEl.value = out;
+    if (d.length >= 10) hideError(phoneEl, phoneErr);
+  });
+
+  nameEl.addEventListener('input', function () {
+    if (nameEl.value.trim()) hideError(nameEl, nameErr);
+  });
+  agreeEl.addEventListener('change', function () {
+    if (agreeEl.checked) agreeErr.hidden = true;
+  });
+
+  function showError(el, errEl) {
+    el.setAttribute('aria-invalid', 'true');
+    errEl.hidden = false;
+  }
+  function hideError(el, errEl) {
+    el.removeAttribute('aria-invalid');
+    errEl.hidden = true;
+  }
+
+  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+
+  function validate() {
+    var ok = true;
+    var firstBad = null;
+
+    if (!nameEl.value.trim()) {
+      showError(nameEl, nameErr);
+      ok = false;
+      firstBad = firstBad || nameEl;
+    } else {
+      hideError(nameEl, nameErr);
+    }
+
+    var d = digits(phoneEl.value);
+    if (d.length < 10 || d.length > 11 || !/^0/.test(d)) {
+      showError(phoneEl, phoneErr);
+      ok = false;
+      firstBad = firstBad || phoneEl;
+    } else {
+      hideError(phoneEl, phoneErr);
+    }
+
+    if (!agreeEl.checked) {
+      agreeErr.hidden = false;
+      ok = false;
+      firstBad = firstBad || agreeEl;
+    }
+
+    if (!ok && firstBad) {
+      firstBad.focus({ preventScroll: false });
+      if (firstBad === agreeEl) {
+        firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }
+    return ok;
+  }
+
+  function buildBody() {
+    var lines = [];
+    lines.push('[코웨이 렌탈 상담 신청]');
+    lines.push('희망 품목: ' + (selectedItems.length ? selectedItems.join(', ') : '상담 후 결정'));
+    lines.push('성함: ' + nameEl.value.trim());
+    lines.push('연락처: ' + phoneEl.value);
+    lines.push('희망 연락 시간: ' + (selectedTime || '상관없음'));
+    var memo = memoEl.value.trim();
+    if (memo) lines.push('메모: ' + memo.replace(/\n+/g, ' / '));
+    return lines.join('\n');
+  }
+
+  function smsHref(body) {
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var sep = isIOS ? '&' : '?';
+    return 'sms:' + PHONE + sep + 'body=' + encodeURIComponent(body);
+  }
+
+  function fillSummary(body) {
+    document.getElementById('s-items').textContent = selectedItems.length ? selectedItems.join(', ') : '상담 후 결정';
+    document.getElementById('s-name').textContent = nameEl.value.trim();
+    document.getElementById('s-phone').textContent = phoneEl.value;
+    document.getElementById('s-time').textContent = selectedTime || '상관없음';
+    document.getElementById('s-memo').textContent = memoEl.value.trim() || '-';
+    smsAgain.setAttribute('href', smsHref(body));
+  }
+
+  function openSms(href) {
+    try {
+      window.location.href = href;
+    } catch (err) {
+      /* 일부 브라우저는 sms: 이동을 막습니다. 완료 화면에서 다시 열 수 있습니다. */
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+
+    lastBody = buildBody();
+    fillSummary(lastBody);
+    form.hidden = true;
+    doneEl.hidden = false;
+    document.body.classList.add('is-done');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    /* 문자 앱 호출은 완료 화면을 먼저 그린 뒤 실행 */
+    setTimeout(function () { openSms(smsHref(lastBody)); }, 250);
+  });
+
+  editBtn.addEventListener('click', function () {
+    doneEl.hidden = true;
+    form.hidden = false;
+    document.body.classList.remove('is-done');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    nameEl.focus({ preventScroll: true });
+  });
+
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1900);
+  }
+
+  copyBtn.addEventListener('click', function () {
+    var text = lastBody || buildBody();
+    function fallbackCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      showToast(ok ? '신청 내용을 복사했어요' : '복사가 안 되면 문자 다시 열기를 눌러 주세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('신청 내용을 복사했어요');
+      }).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+})();
+</script>
+</body>
+</html>
