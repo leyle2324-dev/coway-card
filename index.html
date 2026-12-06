@@ -1757,18 +1757,19 @@
   /* ── 코웨이LiVE 특집전 안내 바 (2026-12-08 방송) ── */
   .live-bar{
     display:block;
-    background:linear-gradient(105deg, #0d2137 0%, #163d61 54%, #0b1e31 100%);
-    border-bottom:1px solid rgba(255,214,138,.26);
     color:#fff;
     text-decoration:none;
-    padding:calc(9px + env(safe-area-inset-top)) 16px 10px;
   }
   .live-bar:active{opacity:.92;}
-  .live-bar:focus-visible{outline:3px solid #ffd68a;outline-offset:-3px;}
+  .live-bar:focus-visible{outline:none;}
+  .live-bar:focus-visible .live-in{outline:3px solid #ffd68a;outline-offset:-3px;}
   .live-in{
     display:block;
     max-width:520px;
     margin:0 auto;
+    background:linear-gradient(105deg, #0d2137 0%, #163d61 54%, #0b1e31 100%);
+    border-bottom:1px solid rgba(255,214,138,.26);
+    padding:calc(9px + env(safe-area-inset-top)) 16px 10px;
   }
   .live-t{
     display:block;
