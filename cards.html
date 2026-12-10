@@ -203,6 +203,38 @@
   }
   .tiers li.is-max{background:#eaf4ff;border-color:#cbe3f7;}
   .tiers li.is-max b{color:#0869a8;}
+  .tiers small{
+    display:block;font-size:9.5px;font-weight:700;color:var(--muted);
+    line-height:1.45;font-variant-numeric:tabular-nums;letter-spacing:-.03em;
+    white-space:nowrap;
+  }
+  .tiers small em{font-style:normal;font-weight:800;color:#c2451a;}
+  .tiers.has-promo b{color:#b4471c;}
+  .tiers.has-promo li.is-max b{color:#b4471c;}
+  /* ── 12월 프로모션 블록(카드 안) ── */
+  .cc-promo{
+    margin:8px 0 0;padding:8px 10px;border-radius:9px;
+    background:#fdf4ec;border:1px solid #f3ddc9;
+    color:#7c4a24;font-size:11.5px;line-height:1.5;font-weight:600;
+  }
+  .cc-promo p{margin:0;}
+  .cc-promo .pm{
+    display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;
+    background:#e2622a;color:#fff;font-size:9.5px;font-weight:800;
+    letter-spacing:.01em;vertical-align:1px;
+  }
+  .cc-promo b{color:#c2451a;font-weight:800;}
+  .cc-promo-date{margin:3px 0 0;font-size:10.5px;font-weight:600;color:#98653f;line-height:1.5;}
+  .cc-promo.is-none{background:#f5f7fa;border-color:#e3e9f0;color:#5e6f80;}
+  .cc-promo.is-none .pm{background:#8496a8;}
+  .cc-promo.is-none b{color:#3f4e5e;}
+  .cc-cond{
+    margin:9px 0 0;padding:0;list-style:none;
+    font-size:11.5px;color:var(--muted);line-height:1.55;
+  }
+  .cc-cond li{position:relative;padding-left:9px;margin:3px 0;}
+  .cc-cond li::before{content:"·";position:absolute;left:0;top:0;color:#a9bccd;}
+  .cc-cond li b{color:#3f4e5e;font-weight:800;}
   .cc-fee{
     margin:8px 0 0;font-size:11.5px;color:var(--muted);
     line-height:1.5;font-variant-numeric:tabular-nums;
@@ -333,6 +365,16 @@
     .tiers b{color:#dce9f6;}
     .tiers li.is-max{background:#12304a;border-color:#23516f;}
     .tiers li.is-max b{color:#8ccbf7;}
+    .tiers small{color:#9fb0c1;}
+    .tiers small em{color:#e4b48c;}
+    .tiers.has-promo b,.tiers.has-promo li.is-max b{color:#e4b48c;}
+    .cc-promo{background:#241a12;border-color:#3d2c1e;color:#d5ab86;}
+    .cc-promo b{color:#e4b48c;}
+    .cc-promo-date{color:#b9906c;}
+    .cc-promo.is-none{background:#18222e;border-color:#26374a;color:#9fb0c1;}
+    .cc-promo.is-none .pm{background:#3f5266;}
+    .cc-cond li{color:#9fb0c1;}
+    .cc-cond li b{color:#c3d1de;}
     .tag-in{background:#0f2f2a;border-color:#1d4a42;color:#4fd1b5;}
     .tag-out{background:#1a2634;border-color:#2a3a4c;color:#9fb0c1;}
     .promo{background:var(--card);border-color:#3a2a1d;}
@@ -374,14 +416,14 @@
     <div class="phero-chips">
       <span>코웨이 9종</span>
       <span>코라솔 3종</span>
-      <span>2026-12-01 기준</span>
+      <span>2026-12-10 기준</span>
     </div>
   </header>
 
   <section class="sec" aria-labelledby="promo-h">
     <div class="sec-head">
       <h2 id="promo-h">2026년 12월 한정 <span>신규 렌탈</span></h2>
-      <p>이번 달 렌탈 신규 가입이면 캐시백까지 받을 수 있어요.</p>
+      <p>이번 달 신규 가입이면 현대카드 <b>11만원 캐시백</b>에, 아래 카드별로 <b>6개 카드사(신한·롯데·삼성·KB·NH·우리) 신규 발급 추가 할인</b>까지 붙습니다.</p>
       <p class="promo-deadline"><b>12월 1일부터 현대카드 11만원 캐시백이 다시 열렸습니다</b>(2026.12.01~12.31). 이번 달 주문은 <b>2026-12-31까지 설치 완료</b>하면 대상입니다(공식 이벤트 304 ‘반드시 확인하세요 &gt; 혜택 1. 캐시백’). 지난달 롯데카드 10만원 캐시백(이벤트 406)은 <b>2026-11-30 종료</b>되어 지금은 받을 수 없습니다.</p>
     </div>
 
@@ -413,7 +455,7 @@
   <section class="sec" aria-labelledby="list-h">
     <div class="sec-head">
       <h2 id="list-h">카드별 월 할인한도</h2>
-      <p>전월 실적 구간에 따라 할인액이 달라집니다. 표시 금액은 월 청구할인 한도입니다.</p>
+      <p>전월 실적 구간에 따라 할인액이 달라집니다. 표시 금액은 월 청구할인 한도이고, <b>12월 프로모션 카드는 ‘기본 + 12월 추가 → 최종’</b> 순서로 적었습니다.</p>
     </div>
 
     <div class="filters" role="group" aria-label="카드 조건 필터">
@@ -435,10 +477,18 @@
           <span class="tag tag-out">렌탈료 실적 제외</span>
         </div>
         <p class="cc-feat">렌탈요금 자동이체 시 결제일 할인 · 최고 3만원</p>
-        <ul class="tiers">
-          <li><span>30만원↑</span><b>13,000</b></li>
-          <li><span>70만원↑</span><b>17,000</b></li>
-          <li class="is-max"><span>150만원↑</span><b>30,000</b></li>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>신규 발급이면 <b>월 +9,000원 / +5,000원</b> 더</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 · 60개월간 · 2027년 1월부터 적용</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>30만원↑</span><small>13,000 <em>+9,000</em></small><b>22,000</b></li>
+          <li><span>70만원↑</span><small>17,000 <em>+5,000</em></small><b>22,000</b></li>
+          <li class="is-max"><span>150만원↑</span><small>추가 없음</small><b>30,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>신한카드 신규 발급만</b> — 2026.6.1~11.30 신한카드(신용) 청구·사용이력이 없는 회원(재발급·기보유·해지 1년 미경과·브랜드·후불교통 변경, 가족카드 제외)</li>
+          <li>렌탈·멤버십료 <b>자동이체 필수</b>(간편결제 불가) · 렌탈료 면제 회차는 추가 할인 미적용</li>
         </ul>
         <p class="cc-fee">연회비 <b>국내 27,000원</b> · 해외 30,000원 (Master) · 할인받은 금액은 실적에서 제외</p>
         <a class="cc-btn" href="https://www.shinhancard.com/pconts/html/card/apply/credit/1234723_2207.html?empSeq=501&amp;btnApp=DP0A1Q3" target="_blank" rel="noopener" aria-label="코웨이 신한카드 신청 페이지(신한카드) 새 창으로 열기">
@@ -452,11 +502,19 @@
           <h3 class="cc-name">코웨이 ICON 우리카드</h3>
           <span class="tag tag-out">렌탈료 실적 제외</span>
         </div>
-        <p class="cc-feat">렌탈요금 자동납부 시 월 최대 2만 3천원 청구할인</p>
-        <ul class="tiers">
-          <li><span>30만원↑</span><b>13,000</b></li>
-          <li><span>80만원↑</span><b>17,000</b></li>
-          <li class="is-max"><span>150만원↑</span><b>23,000</b></li>
+        <p class="cc-feat">렌탈요금 자동납부 시 청구할인 · 12월 신규 발급이면 추가 할인</p>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>신규 발급이면 <b>월 +7,000 / +5,000 / +7,000원</b> 더</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 신청·발급 완료 · 최대 60회</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>30만원↑</span><small>13,000 <em>+7,000</em></small><b>20,000</b></li>
+          <li><span>80만원↑</span><small>17,000 <em>+5,000</em></small><b>22,000</b></li>
+          <li class="is-max"><span>150만원↑</span><small>23,000 <em>+7,000</em></small><b>30,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>12.1~12.31 신청 접수 + 발급 완료</b> 기준 · 2026.6~11월 우리카드(신용) 청구·사용이력이 없는 신규·추가·교체 발급 고객</li>
+          <li>자동이체 필수 · 혜택은 최대 60회(2027년 2월 말까지 자동이체 매입 시) · 구간을 못 채운 달은 횟수 차감</li>
         </ul>
         <p class="cc-fee">연회비 <b>25,000원</b> (국내외겸용 Master 동일) · 자동납부 별도 신청 필수 · 가족카드 할인 불가</p>
         <a class="cc-btn" href="https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500004" target="_blank" rel="noopener" aria-label="코웨이 ICON 우리카드 신청 페이지(우리카드) 새 창으로 열기">
@@ -471,6 +529,9 @@
           <span class="tag tag-in">렌탈료도 실적</span>
         </div>
         <p class="cc-feat">렌탈요금 자동이체 시 월 13,000~25,000원 청구할인</p>
+        <div class="cc-promo is-none">
+          <p><span class="pm">12월</span>추가 프로모션 없음 · 기본 할인만 적용</p>
+        </div>
         <ul class="tiers">
           <li><span>30만원↑</span><b>13,000</b></li>
           <li><span>80만원↑</span><b>18,000</b></li>
@@ -489,6 +550,9 @@
           <span class="tag tag-out">렌탈료 실적 제외</span>
         </div>
         <p class="cc-feat">렌탈료 최대 2만 5천원 청구할인</p>
+        <div class="cc-promo is-none">
+          <p><span class="pm">12월</span>추가 프로모션 없음 · 기본 할인만 적용</p>
+        </div>
         <ul class="tiers">
           <li><span>40만원↑</span><b>15,000</b></li>
           <li><span>100만원↑</span><b>20,000</b></li>
@@ -506,10 +570,19 @@
           <h3 class="cc-name">KB국민 코웨이Ⅱ카드</h3>
           <span class="tag tag-out">렌탈료 실적 제외</span>
         </div>
-        <p class="cc-feat">렌탈·멤버십 15,000~20,000원 할인 + 연간 포인트리</p>
-        <ul class="tiers">
-          <li><span>40만원↑</span><b>15,000</b></li>
-          <li class="is-max"><span>80만원↑</span><b>20,000</b></li>
+        <p class="cc-feat">렌탈·멤버십 할인 + 연간 포인트리 · 12월 신규 발급이면 추가 할인</p>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>신규 발급이면 <b>월 +11,000 / +10,000원</b> 더</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 · 36개월(2027.1~2030.3 중)</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>40만원↑</span><small>15,000 <em>+11,000</em></small><b>26,000</b></li>
+          <li class="is-max"><span>80만원↑</span><small>20,000 <em>+10,000</em></small><b>30,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>권유자 직원번호 90000101 지정 페이지</b>에서 발급해야 행사 적용 · 2026.6~11월 KB국민카드(KB BC 포함) 청구·사용이력 없는 고객</li>
+          <li>렌탈료 <b>건당 15,000원(40만 구간)·20,000원(80만 구간) 초과 승인</b>일 때만 추가 할인 — 월 렌탈료 1.5만원 미만 계약은 제외</li>
+          <li>렌탈료 면제 고객은 렌탈료가 발생한 달부터 적용</li>
         </ul>
         <p class="cc-fee">연회비 <b>30,000원</b> · 코웨이 연간 결제 1천만원↑ 5% / 1,500만원↑ 10% 포인트리 · 놀이공원 30~50%</p>
         <a class="cc-btn" href="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04423&amp;mainCC=a&amp;solicitorcode=7024423000" target="_blank" rel="noopener" aria-label="KB국민 코웨이Ⅱ카드 신청 페이지(KB국민카드) 새 창으로 열기">
@@ -524,10 +597,18 @@
           <span class="tag tag-in">렌탈료도 실적</span>
         </div>
         <p class="cc-feat">렌탈료 할인 + 생활요금 월 최대 3,000원 추가</p>
-        <ul class="tiers">
-          <li><span>30만원↑</span><b>7,000</b></li>
-          <li><span>70만원↑</span><b>10,000</b></li>
-          <li class="is-max"><span>120만원↑</span><b>13,000</b></li>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>신규 발급이면 전 구간 <b>월 +11,000원</b> 더</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 · 60개월간 · 2027년 1월 최초 매출접수분부터</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>30만원↑</span><small>7,000 <em>+11,000</em></small><b>18,000</b></li>
+          <li><span>70만원↑</span><small>10,000 <em>+11,000</em></small><b>21,000</b></li>
+          <li class="is-max"><span>120만원↑</span><small>13,000 <em>+11,000</em></small><b>24,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>삼성 개인신용카드 신규 발급만</b> — 2026.6.1~11.30 결제 이력이 없는 회원(가족카드, 후불하이패스·휴대폰알림서비스 이용 이력 있으면 제외)</li>
+          <li>자동납부 매출이 발생한 달에만 할인 · 2027년 12월 접수분은 이전 프로모션 적용</li>
         </ul>
         <p class="cc-fee">연회비 <b>15,000원</b> · 렌탈료가 실적에 포함 · 관리비·통신 등 정기결제 건당 1,000원(월 3회)</p>
         <a class="cc-btn" href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1794" target="_blank" rel="noopener" aria-label="코웨이 삼성카드 신청 페이지(삼성카드) 새 창으로 열기">
@@ -541,11 +622,20 @@
           <h3 class="cc-name">코웨이 NH 올원카드</h3>
           <span class="tag tag-in">렌탈료도 실적</span>
         </div>
-        <p class="cc-feat">렌탈료·멤버십 최대 3만원 청구할인 · 연회비 최저</p>
-        <ul class="tiers">
-          <li><span>30만원↑</span><b>10,000</b></li>
-          <li><span>100만원↑</span><b>15,000</b></li>
-          <li class="is-max"><span>200만원↑</span><b>30,000</b></li>
+        <p class="cc-feat">렌탈료·멤버십 할인 · 연회비 최저(1만원)</p>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>12월 신청이면 <b>월 10,000원 캐시백</b> 60개월 더</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 신청분 · 2027년 2월까지 매출 발생 필요</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>30만원↑</span><small>10,000 <em>+10,000</em></small><b>20,000</b></li>
+          <li><span>100만원↑</span><small>15,000 <em>+10,000</em></small><b>25,000</b></li>
+          <li class="is-max"><span>200만원↑</span><small>30,000 <em>+10,000</em></small><b>40,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>2026년 12월 내 신청된 카드만</b> — 2026.6~11월 NH농협 개인신용카드 실적이 없는 고객(BC·후불하이패스 포함)</li>
+          <li><b>2027년 2월까지 렌탈 자동이체 매출 발생 필수</b> · 캐시백은 전월 실적 충족 시 지급(1회차는 미충족도 지급)</li>
+          <li>12개월 내 탈회하면 캐시백 환수 · 탈퇴 후 재발급은 미적용</li>
         </ul>
         <p class="cc-fee">연회비 <b>10,000원</b> · MASTER 12,000원 · 가족카드 실적 합산 불가 · 놀이공원 월 1회</p>
         <a class="cc-btn" href="https://card.nonghyup.com/index_cardProd.html?SERVICE_ID=IPCC2021R&amp;NAVIGATE_TYPE=1&amp;cd_wrs_sqno=90000366&amp;FromSite=a2" target="_blank" rel="noopener" aria-label="코웨이 NH 올원카드 신청 페이지(NH농협카드) 새 창으로 열기">
@@ -559,10 +649,19 @@
           <h3 class="cc-name">coway-현대카드M Edition3</h3>
           <span class="tag tag-in">렌탈료도 실적</span>
         </div>
-        <p class="cc-feat">1~36개월차 렌탈료 청구할인 · 12월엔 캐시백 이벤트까지(아래 참고)</p>
-        <ul class="tiers">
-          <li><span>50만원↑</span><b>15,000</b></li>
-          <li class="is-max"><span>100만원↑</span><b>20,000</b></li>
+        <p class="cc-feat">1~36개월차 렌탈료 청구할인 · 12월엔 11만원 캐시백까지(위 이벤트)</p>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>신규 발급이면 <b>월 +5,000원</b> 더 (36개월)</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 · 캐시백은 2026.12.31까지 설치 완료</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>50만원↑</span><small>15,000 <em>+5,000</em></small><b>20,000</b></li>
+          <li class="is-max"><span>100만원↑</span><small>20,000 <em>+5,000</em></small><b>25,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>코웨이닷컴 ‘바로렌탈’ 주문 + 제휴카드 등록 + 이벤트 304 응모</b>를 모두 마쳐야 캐시백 대상(페이·간편결제 제외)</li>
+          <li>직전 6개월(2026.6.1~11.30) 현대카드 이용금액이 없는 회원 · 12월 신청 접수·발급 확정 + 전용 QR 신청</li>
+          <li>2027.1.1~2.28 매달 30만원 이상 이용 + 렌탈료 1회 자동납부 → 2027.3.31 지급 · 12개월 내 해지 시 환수</li>
         </ul>
         <p class="cc-fee">연회비 <b>30,000원</b> · 가족카드 10,000원 · 렌탈료·아파트관리비·무이자할부·국세까지 실적 포함(가장 채우기 쉬움) · 37개월차부터 M포인트</p>
         <a class="cc-btn" href="https://www.hyundaicard.com/cpc/ca/CPCCA0101_01.hc?cardWcd=MCWYE3&amp;eventCode=CWBKV" target="_blank" rel="noopener" aria-label="coway-현대카드M Edition3 신청 페이지(현대카드) 새 창으로 열기">
@@ -576,11 +675,19 @@
           <h3 class="cc-name">코웨이 롯데카드</h3>
           <span class="tag tag-out">렌탈료 실적 제외</span>
         </div>
-        <p class="cc-feat">렌탈료 결제일 할인 · 11월 캐시백 이벤트(10만원)는 종료</p>
-        <ul class="tiers">
-          <li><span>40만원↑</span><b>8,000</b></li>
-          <li><span>80만원↑</span><b>12,000</b></li>
-          <li class="is-max"><span>160만원↑</span><b>24,000</b></li>
+        <p class="cc-feat">렌탈료 결제일 할인 · 12월 신규 발급이면 추가 할인</p>
+        <div class="cc-promo">
+          <p class="cc-promo-top"><span class="pm">12월 프로모션</span>신규 발급이면 <b>월 +15,000 / +13,000 / +3,000원</b> 더</p>
+          <p class="cc-promo-date">발급 2026.12.01~12.31 · 60개월간 · 2027년 1월부터 적용</p>
+        </div>
+        <ul class="tiers has-promo">
+          <li><span>40만원↑</span><small>8,000 <em>+15,000</em></small><b>23,000</b></li>
+          <li><span>80만원↑</span><small>12,000 <em>+13,000</em></small><b>25,000</b></li>
+          <li class="is-max"><span>160만원↑</span><small>24,000 <em>+3,000</em></small><b>27,000</b></li>
+        </ul>
+        <ul class="cc-cond">
+          <li><b>롯데카드 신규 발급만</b> — 2026.6~11월 롯데카드(신용) 청구·사용이력이 없는 고객</li>
+          <li>자동이체 필수 · 렌탈료 면제 회차는 추가 할인 미적용 · 11월 캐시백(이벤트 406)은 종료</li>
         </ul>
         <p class="cc-fee">연회비 <b>20,000원</b> (MASTER·AMEX 동일) · 렌탈료 할인과 장기할부 캐시백 중복 불가</p>
         <a class="cc-btn" href="https://www.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P15871-A15871" target="_blank" rel="noopener" aria-label="코웨이 롯데카드 안내·신청 페이지(롯데카드) 새 창으로 열기">
@@ -664,9 +771,9 @@
       <ul>
         <li><b>렌탈료만 내고 실적 채우기 어렵다</b> → 현대 · 삼성 · 하나 · NH. 렌탈료가 실적에 포함됩니다.</li>
         <li><b>다른 결제로 실적을 채울 수 있다</b> → 신한(최대 3만원) · 우리 · 롯데 · KB가 유리합니다.</li>
-        <li><b>30~40만원 낮은 구간</b> → IBK 2.0·KB가 40만원에 15,000원으로 가장 높고, 신한·우리·하나는 13,000원, 삼성은 7,000원(+생활요금 3,000원)입니다.</li>
-        <li><b>연회비 아끼기</b> → NH 10,000원이 가장 낮습니다.</li>
-        <li><b>이번 달(12월) 신규 가입</b> → 현대가 유일합니다. 현대카드M Edition3는 12월 1일~31일 이벤트로 캐시백 11만원 + 월 최대 25,000원이고, 2026-12-31까지 설치 완료되면 대상입니다. 롯데의 11월 캐시백(10만원)은 종료되어 지금은 월 청구할인만 남았습니다.</li>
+        <li><b>30~40만원 낮은 구간</b> → 12월 신규 발급이면 <b>KB 26,000원(40만원)</b> · <b>롯데 23,000원(40만원)</b> · <b>신한 22,000원(30만원)</b>이 가장 높습니다. 우리·NH 20,000원, 삼성 18,000원이고, 기본 할인만 보면 IBK 2.0·KB 15,000원, 신한·우리·하나 13,000원입니다. 다만 KB는 렌탈료가 건당 1.5만원을 넘어야 추가 할인이 붙습니다.</li>
+        <li><b>연회비 아끼기</b> → NH 10,000원이 가장 낮습니다(12월 신규 신청이면 월 1만원 캐시백 60개월 추가).</li>
+        <li><b>이번 달(12월) 신규 가입</b> → <b>신한·롯데·삼성·KB·NH·우리 6종 모두</b> 2026.12.01~12.31 발급분에 추가 할인(또는 캐시백)이 붙습니다. 길게 받는 건 신한·롯데·삼성·NH·우리(60개월), KB는 36개월입니다. 현대카드M Edition3는 월 할인에 <b>캐시백 11만원</b>까지 더해지지만, 코웨이닷컴 바로렌탈 주문·응모·2026-12-31까지 설치 완료 조건이 있어 방문 계약 고객은 해당되지 않습니다. 롯데의 11월 캐시백(10만원)은 종료되고 12월에는 추가 월 할인으로 바뀌었습니다.</li>
       </ul>
     </div>
 
@@ -677,7 +784,12 @@
         <li>코라솔 제휴카드는 <b>코웨이라이프솔루션 납부금</b> 전용이라 코웨이 가전 렌탈료에는 적용되지 않습니다.</li>
         <li>할인받은 금액은 전월 실적에서 제외되는 카드가 많습니다(신한·우리·롯데·IBK 2.0·KB).</li>
         <li>가족카드 할인·실적 합산이 되지 않는 카드가 있으니 발급 전에 확인하세요.</li>
-        <li>12월 프로모션(현대캐시백)은 응모 시점과 카드 발급일 조건이 있어 <b>순서를 지켜야</b> 인정됩니다.</li>
+        <li>12월 프로모션은 <b>2026.12.01~12.31 발급분</b>만 대상이고, 1월 발급은 기본 할인만 적용됩니다. 추가 할인은 대부분 <b>2027년 1월부터</b> 붙습니다(삼성은 2027년 1월 최초 매출접수분부터).</li>
+        <li><b>KB는 지정 페이지(권유자 직원번호 90000101)</b>에서 발급해야 행사가 적용되고, 렌탈료가 건당 15,000원(80만 구간 20,000원)을 넘어야 추가 할인이 붙습니다. 월 렌탈료 1.5만원 미만 소액 계약은 제외입니다.</li>
+        <li><b>NH는 2026년 12월 신청분만</b> 대상이고, 2027년 2월까지 렌탈 자동이체 매출이 발생해야 합니다. 12개월 안에 탈회하면 캐시백을 환수합니다.</li>
+        <li><b>현대 11만원 캐시백</b>은 코웨이닷컴 ‘바로렌탈’ + 제휴카드 등록 주문 + 이벤트 응모 + <b>2026-12-31까지 설치 완료</b>를 모두 지켜야 받습니다(페이·간편결제 제외).</li>
+        <li>렌탈료 면제 회차는 신한·롯데·삼성·우리 추가 할인이 적용되지 않고, 구간을 못 채운 달은 우리는 횟수가 차감됩니다.</li>
+        <li>12월 추가 프로모션은 코웨이 공식몰 이벤트(현대 304)를 뺀 나머지가 카드사·판매채널 안내 기준입니다. <b>최종 신청 전 카드사 콜센터에서 확인</b>하세요.</li>
       </ul>
       <p class="fine">카드 혜택·연회비·프로모션은 카드사 사정으로 바뀔 수 있습니다. 실제 발급 조건은 카드사 홈페이지와 상담으로 확인해 주세요.</p>
     </div>
@@ -690,7 +802,7 @@
       <span class="xb-go">보러가기</span>
     </a>
 
-    <p class="src">2026-12-01 기준 정리 · 12월 프로모션(현대 304·기간 2026.12.01~12.31)은 2026-12-01 코웨이닷컴 이벤트 페이지 원문으로 확인 · ‘12-31까지 설치 완료’ 조건은 304 ‘반드시 확인하세요 &gt; 혜택 1. 캐시백’에서 확인 · 롯데 406은 2026-11-30 종료(2026-12-01 조회 시 종료 안내) · 카드 9종 상세는 2026-11-25 확인 · 코웨이 IBK카드는 2026-12-05 공식몰 제휴카드 안내에서 빠진 것을 확인해 제외 · 출처: coway.com 제휴카드 안내(카드 9종) · cowayls.com 제휴카드(3종) · 코웨이 이벤트 304 · 카드 신청 버튼은 각 카드사 공식 상품·신청 페이지로 연결(2026-12-10 링크 확인)</p>
+    <p class="src">2026-12-10 기준 정리 · 12월 신규 발급 프로모션 6종(신한·롯데·삼성·KB·NH·우리)의 금액·대상·기간은 코웨이 판매채널 안내(coway-m.com/card 등)와 카드사 이벤트·상품 페이지를 대조해 반영(2026-12-10 조회) · 현대 304(11만원 캐시백·월 2만/2만 5천원)는 2026-12-10 코웨이닷컴 이벤트 원문으로 확인 · 코라솔 LOCA X Special SE 11~12월 +3,000원은 cowayls.com 제휴카드 안내에서 확인 · 카드 9종 기본 할인·연회비는 2026-11-25 확인 · 코웨이 IBK카드는 2026-12-05 공식몰 제휴카드 안내에서 빠진 것을 확인해 제외 · 출처: coway.com 이벤트 304·제휴카드 안내, cowayls.com 제휴카드, coway-m.com/card 등 판매채널, 각 카드사 공식 상품·신청 페이지 · 카드 신청 버튼은 각 카드사 공식 상품·신청 페이지로 연결(2026-12-10 링크 확인) · 12월 추가 프로모션은 카드사·판매채널 안내 기준이며 최종 신청 전 카드사 콜센터 확인 권장</p>
   </section>
 </main>
 
