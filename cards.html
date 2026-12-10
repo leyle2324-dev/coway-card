@@ -209,6 +209,31 @@
     border-top:1px dashed var(--line);padding-top:7px;
   }
   .cc-fee b{color:#3f4e5e;font-weight:700;}
+  .cc-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:10px 0 0;min-height:44px;padding:0 12px;
+    border:1px solid #cfdeeb;border-radius:10px;background:#f5f9fd;
+    color:var(--navy);font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+  }
+  .cc-btn-t{min-width:0;}
+  .cc-btn-go{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;
+    font-size:11.5px;font-weight:800;color:var(--accent);white-space:nowrap;
+  }
+  .cc-btn:active{background:#e8f2fb;}
+  .cc-btn:focus-visible{outline:3px solid #8fd0ff;outline-offset:2px;}
+
+  .promo-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:11px 0 0;min-height:42px;padding:0 12px;
+    border:1px solid #efcdb2;border-radius:10px;background:#fff7f0;
+    color:#a8501c;font-size:13px;font-weight:800;
+    text-decoration:none;-webkit-tap-highlight-color:transparent;
+  }
+  .promo-btn .pb-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#c2451a;white-space:nowrap;}
+  .promo-btn:active{background:#fdeee1;}
+  .promo-btn:focus-visible{outline:3px solid #f3b98a;outline-offset:2px;}
 
   .group{margin:0 0 4px;}
   .group[hidden]{display:none;}
@@ -317,6 +342,10 @@
     .fchip{background:#121d29;border-color:#243446;color:#9fb0c1;}
     .fchip.is-on{background:#2b6ea8;border-color:#2b6ea8;color:#fff;}
     .cc-fee{border-top-color:#243446;color:#9fb0c1;}
+    .cc-btn{background:#152333;border-color:#27455f;color:#dce9f6;}
+    .cc-btn-go{color:#6fc0f2;}
+    .promo-btn{background:#241a12;border-color:#3d2c1e;color:#d5ab86;}
+    .promo-btn .pb-go{color:#e4b48c;}
     .callbar{background:rgba(13,22,32,.96);}
     .cbtn-sms{background:#16232f;color:#dce9f6;border-color:#2a4a66;}
   }
@@ -373,6 +402,10 @@
         <li>이벤트 기간 내 응모 + 제휴카드(현대) 등록 → 카드 이용 기간 2027.1.1~2.28 → 2027.3.31 캐시백 지급</li>
         <li>2027.2.28까지 매달 30만원 이상 이용 + 렌탈료 1회 이상 자동납부 유지<br><span class="promo-warn">※ 공식 조건 본문은 ‘매달 30만원’, 안내 이미지(STEP 4)는 ‘매달 50만원’으로 적혀 있습니다. 50만원 이상 채우면 어느 쪽 기준으로도 안전합니다</span></li>
       </ul>
+      <a class="promo-btn" href="https://www.coway.com/event/detail?eventno=304" target="_blank" rel="noopener" aria-label="코웨이 X 현대카드 11만원 캐시백 이벤트 304 응모 페이지 새 창으로 열기">
+        <span>12월 캐시백 이벤트 응모하기</span>
+        <span class="pb-go">코웨이닷컴 이벤트 304 ↗</span>
+      </a>
     </article>
   </section>
 
@@ -407,6 +440,10 @@
           <li class="is-max"><span>150만원↑</span><b>30,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>국내 27,000원</b> · 해외 30,000원 (Master) · 할인받은 금액은 실적에서 제외</p>
+        <a class="cc-btn" href="https://www.shinhancard.com/pconts/html/card/apply/credit/1234723_2207.html?empSeq=501&amp;btnApp=DP0A1Q3" target="_blank" rel="noopener" aria-label="코웨이 신한카드 신청 페이지(신한카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">신한카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="out" data-brand="coway">
@@ -421,6 +458,10 @@
           <li class="is-max"><span>150만원↑</span><b>23,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>25,000원</b> (국내외겸용 Master 동일) · 자동납부 별도 신청 필수 · 가족카드 할인 불가</p>
+        <a class="cc-btn" href="https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500004" target="_blank" rel="noopener" aria-label="코웨이 ICON 우리카드 신청 페이지(우리카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">우리카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="in" data-brand="coway">
@@ -435,6 +476,10 @@
           <li class="is-max"><span>150만원↑</span><b>25,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>25,000원</b> · 렌탈료가 실적에 포함 · 최초 등록일~다음달 말일은 실적 없이 30만원 구간</p>
+        <a class="cc-btn" href="https://www.hanacard.co.kr/OPI42000000D.web?schID=pcd&amp;mID=PI41015414P&amp;CD_PD_SEQ=17405" target="_blank" rel="noopener" aria-label="마이 코웨이 하나카드 신청 페이지(하나카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">하나카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="out" data-brand="coway">
@@ -449,6 +494,10 @@
           <li class="is-max"><span>150만원↑</span><b>25,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>BC 20,000원</b> · Master 23,000원 · 간편결제(PG)로 내면 할인 제외 → 코웨이 자동납부 등록</p>
+        <a class="cc-btn" href="https://cardapplication.ibk.co.kr/card/index.do?card_prdc_id=105299&amp;mz_cd=IWJRENT&amp;qrYn=Y" target="_blank" rel="noopener" aria-label="코웨이 IBK 2.0 카드 발급 신청 페이지(IBK기업은행) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">IBK기업은행 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="out" data-brand="coway">
@@ -462,6 +511,10 @@
           <li class="is-max"><span>80만원↑</span><b>20,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>30,000원</b> · 코웨이 연간 결제 1천만원↑ 5% / 1,500만원↑ 10% 포인트리 · 놀이공원 30~50%</p>
+        <a class="cc-btn" href="https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04423&amp;mainCC=a&amp;solicitorcode=7024423000" target="_blank" rel="noopener" aria-label="KB국민 코웨이Ⅱ카드 신청 페이지(KB국민카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">KB국민카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="in" data-brand="coway">
@@ -476,6 +529,10 @@
           <li class="is-max"><span>120만원↑</span><b>13,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>15,000원</b> · 렌탈료가 실적에 포함 · 관리비·통신 등 정기결제 건당 1,000원(월 3회)</p>
+        <a class="cc-btn" href="https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1794" target="_blank" rel="noopener" aria-label="코웨이 삼성카드 신청 페이지(삼성카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">삼성카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="in" data-brand="coway">
@@ -490,6 +547,10 @@
           <li class="is-max"><span>200만원↑</span><b>30,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>10,000원</b> · MASTER 12,000원 · 가족카드 실적 합산 불가 · 놀이공원 월 1회</p>
+        <a class="cc-btn" href="https://card.nonghyup.com/index_cardProd.html?SERVICE_ID=IPCC2021R&amp;NAVIGATE_TYPE=1&amp;cd_wrs_sqno=90000366&amp;FromSite=a2" target="_blank" rel="noopener" aria-label="코웨이 NH 올원카드 신청 페이지(NH농협카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">NH농협카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="in" data-brand="coway">
@@ -503,6 +564,10 @@
           <li class="is-max"><span>100만원↑</span><b>20,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>30,000원</b> · 가족카드 10,000원 · 렌탈료·아파트관리비·무이자할부·국세까지 실적 포함(가장 채우기 쉬움) · 37개월차부터 M포인트</p>
+        <a class="cc-btn" href="https://www.hyundaicard.com/cpc/ca/CPCCA0101_01.hc?cardWcd=MCWYE3&amp;eventCode=CWBKV" target="_blank" rel="noopener" aria-label="coway-현대카드M Edition3 신청 페이지(현대카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">현대카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="out" data-brand="coway">
@@ -517,6 +582,10 @@
           <li class="is-max"><span>160만원↑</span><b>24,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>20,000원</b> (MASTER·AMEX 동일) · 렌탈료 할인과 장기할부 캐시백 중복 불가</p>
+        <a class="cc-btn" href="https://www.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P15871-A15871" target="_blank" rel="noopener" aria-label="코웨이 롯데카드 안내·신청 페이지(롯데카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">롯데카드 ↗</span>
+        </a>
       </article>
     </section>
 
@@ -540,6 +609,10 @@
           <li class="is-max"><span>120만원↑</span><b>30,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>20,000원</b> · Master 23,000원 · 최초 발급은 등록월+1개월까지 30~50만원 구간 적용</p>
+        <a class="cc-btn" href="https://www.shinhancard.com/pconts/html/card/apply/credit/1232026_2207.html?EntryLoc2=3535&amp;empSeq=1&amp;btnApp=DP0A1Q3" target="_blank" rel="noopener" aria-label="코웨이라이프솔루션 신한카드 신청 페이지(신한카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">신한카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="in" data-brand="cowayls">
@@ -554,6 +627,10 @@
           <li class="is-max"><span>150만원↑</span><b>25,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>23,000원</b> (Local·Master 동일) · 가족카드 불가 · 자동납부 건이 여럿이면 월 한도 내 합산</p>
+        <a class="cc-btn" href="https://www.hanacard.co.kr/OPI42000000D.web?_frame=no&amp;CD_PD_SEQ=19412" target="_blank" rel="noopener" aria-label="코웨이라이프솔루션 하나카드 신청 페이지(하나카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">하나카드 ↗</span>
+        </a>
       </article>
 
       <article class="cc" data-fit="out" data-brand="cowayls">
@@ -568,6 +645,10 @@
           <li class="is-max"><span>150만원↑</span><b>25,000</b></li>
         </ul>
         <p class="cc-fee">연회비 <b>20,000원</b> · 11~12월 프로모션: 30만원 구간 10,000 + 3,000 = <b>13,000원</b></p>
+        <a class="cc-btn" href="https://www.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=P13791-A13791" target="_blank" rel="noopener" aria-label="LOCA X Special SE 안내·신청 페이지(롯데카드) 새 창으로 열기">
+          <span class="cc-btn-t">카드 신청 · 자세히 보기</span>
+          <span class="cc-btn-go">롯데카드 ↗</span>
+        </a>
       </article>
     </section>
   </section>
@@ -608,7 +689,7 @@
       <span class="xb-go">보러가기</span>
     </a>
 
-    <p class="src">2026-12-01 기준 정리 · 12월 프로모션(현대 304·기간 2026.12.01~12.31)은 2026-12-01 코웨이닷컴 이벤트 페이지 원문으로 확인 · ‘12-31까지 설치 완료’ 조건은 304 ‘반드시 확인하세요 &gt; 혜택 1. 캐시백’에서 확인 · 롯데 406은 2026-11-30 종료(2026-12-01 조회 시 종료 안내) · 카드 9종 상세는 2026-11-25 확인 · 코웨이 IBK카드는 2026-12-05 공식몰 제휴카드 안내에서 빠진 것을 확인해 제외 · 출처: coway.com 제휴카드 안내(카드 9종) · cowayls.com 제휴카드(3종) · 코웨이 이벤트 304</p>
+    <p class="src">2026-12-01 기준 정리 · 12월 프로모션(현대 304·기간 2026.12.01~12.31)은 2026-12-01 코웨이닷컴 이벤트 페이지 원문으로 확인 · ‘12-31까지 설치 완료’ 조건은 304 ‘반드시 확인하세요 &gt; 혜택 1. 캐시백’에서 확인 · 롯데 406은 2026-11-30 종료(2026-12-01 조회 시 종료 안내) · 카드 9종 상세는 2026-11-25 확인 · 코웨이 IBK카드는 2026-12-05 공식몰 제휴카드 안내에서 빠진 것을 확인해 제외 · 출처: coway.com 제휴카드 안내(카드 9종) · cowayls.com 제휴카드(3종) · 코웨이 이벤트 304 · 카드 신청 버튼은 각 카드사 공식 상품·신청 페이지로 연결(2026-12-10 링크 확인)</p>
   </section>
 </main>
 
