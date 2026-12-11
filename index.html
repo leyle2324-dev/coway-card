@@ -1754,7 +1754,7 @@
     }
   }
 
-  /* ── 코웨이LiVE 특집전 안내 바 (2026-12-08 방송) ── */
+  /* ── 코웨이LiVE 특집전 안내 바 (2026-12-15 방송) ── */
   .live-bar{
     display:block;
     color:#fff;
@@ -1794,43 +1794,44 @@
     vertical-align:1px;
   }
   .live-dot{width:5px;height:5px;border-radius:50%;background:#fff;}
-  .live-when{color:#ffd68a;}
+  .live-when{
+    display:block;
+    margin-top:3px;
+    font-size:12px;
+    font-weight:800;
+    line-height:1.4;
+    letter-spacing:-.01em;
+    color:#ffd68a;
+    word-break:keep-all;
+  }
   .live-s{
     display:block;
     margin-top:2px;
     font-size:11px;
     line-height:1.5;
     color:rgba(233,243,252,.88);
+    word-break:keep-all;
   }
   .live-s b{font-weight:700;color:#ffe1a6;}
-  .live-m{
-    display:block;
-    margin-top:2px;
-    font-size:10px;
-    line-height:1.45;
-    color:#ffd68a;
-    font-weight:700;
-  }
-  .live-m i{font-style:normal;font-weight:600;color:rgba(233,243,252,.7);}
   @media (max-width:360px){
     .live-t{font-size:12.5px;}
+    .live-when{font-size:11.5px;}
     .live-s{font-size:10.5px;}
-    .live-m{font-size:9.5px;}
   }
 </style>
 <body>
 
-<a class="live-bar" id="liveBar" href="https://www.coway.com/cowaylive/detail/38" target="_blank" rel="noopener" aria-label="12월 8일 화요일 오전 11시 코웨이LiVE 특집전 안내와 방송 알림 신청 페이지 열기">
+<a class="live-bar" id="liveBar" href="https://www.coway.com/cowaylive/detail/39" target="_blank" rel="noopener" aria-label="12월 15일 화요일 오전 11시 2026 코웨이 가전대상 특집전 안내 페이지를 새 창에서 열기">
   <span class="live-in">
-    <span class="live-t"><span class="live-badge" aria-hidden="true"><span class="live-dot"></span>LIVE</span><span class="live-when">12/8(화) 11시~12시</span> 코웨이LiVE 특집전</span>
-    <span class="live-s">아이콘 정수기 3 · 더매너 비데 플러스 · 노블 공기청정기 플러스 방송 주문 시 <b>물세탁 전기요 더블 · 네이버페이 1만P</b> · 배민 1만원권(추첨)</span>
-    <span class="live-m">오늘 오전 11시 방송 <i>· 12/25까지 설치 완료 · 한정 수량 추첨</i></span>
+    <span class="live-t"><span class="live-badge" aria-hidden="true"><span class="live-dot"></span>LIVE</span>2026 코웨이 가전대상 특집전</span>
+    <span class="live-when">12월 15일(화) 오전 11시~12시</span>
+    <span class="live-s">아이콘 정수기 3 · 아이콘 얼음정수기 미니 · 제로 음식물 처리기 2L·3L 방송</span>
   </span>
 </a>
 <script>
 (function(){
   var b=document.getElementById('liveBar');
-  if(b && Date.now() > Date.parse('2026-12-08T13:00:00+09:00')) b.remove();
+  if(b && Date.now() > Date.parse('2026-12-15T12:00:00+09:00')) b.remove();
 })();
 </script>
 
