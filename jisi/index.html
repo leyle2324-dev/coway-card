@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지시실</title>
+<style>
+  :root{
+    --bg:#f4f1ec;
+    --surface:#ffffff;
+    --ink:#1d1c1a;
+    --ink-soft:#635e57;
+    --line:#e2ddd5;
+    --accent:#b4472f;
+    --accent-soft:#f7e6e0;
+    --chip:#efeae2;
+    --chip-on:#1d1c1a;
+    --chip-on-ink:#fbf9f6;
+    --shadow:0 1px 2px rgba(29,28,26,.06),0 6px 18px rgba(29,28,26,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171614;
+      --surface:#211f1c;
+      --ink:#f2ede6;
+      --ink-soft:#a9a29a;
+      --line:#332f2a;
+      --accent:#e88a6f;
+      --accent-soft:#3a2620;
+      --chip:#2a2724;
+      --chip-on:#f2ede6;
+      --chip-on-ink:#171614;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Pretendard,-apple-system,system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 0}
+  header{padding:6px 2px 18px}
+  h1{
+    font-family:Jua,Pretendard,sans-serif;
+    font-size:26px;margin:0 0 4px;letter-spacing:-.2px;
+  }
+  .sub{color:var(--ink-soft);font-size:14px;margin:0}
+  section{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+  }
+  h2{font-size:14px;font-weight:700;color:var(--ink-soft);margin:0 0 10px;letter-spacing:.2px}
+  textarea{
+    width:100%;min-height:120px;resize:vertical;
+    font-family:inherit;font-size:16px;line-height:1.6;
+    color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:12px;
+    padding:12px 13px;
+  }
+  textarea:focus-visible{}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .targets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .chip{
+    min-height:44px;padding:0 15px;
+    display:inline-flex;align-items:center;gap:7px;
+    border-radius:999px;border:1px solid var(--line);
+    background:var(--chip);color:var(--ink);
+    font-family:inherit;font-size:15px;font-weight:600;
+    cursor:pointer;transition:transform .08s ease,background .15s ease,color .15s ease;
+  }
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+  .chip[aria-pressed="true"] .dot{opacity:1}
+  .primary{
+    width:100%;min-height:52px;margin-top:14px;
+    border:0;border-radius:13px;cursor:pointer;
+    background:var(--accent);color:#fff;
+    font-family:inherit;font-size:17px;font-weight:700;
+    transition:transform .08s ease,filter .15s ease;
+  }
+  .primary:active{transform:scale(.99);filter:brightness(.95)}
+  .primary[disabled]{opacity:.45;cursor:default}
+  .card{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:14px;
+    margin-bottom:12px;
+    background:var(--surface);
+  }
+  .card:last-child{margin-bottom:0}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .card-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
+  .badge{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+  .copy{
+    min-height:44px;padding:0 14px;border-radius:10px;
+    border:1px solid var(--line);background:var(--bg);color:var(--ink);
+    font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;
+  }
+  .copy:active{transform:scale(.97)}
+  .body{
+    white-space:pre-wrap;word-break:break-word;
+    background:var(--bg);border-radius:11px;
+    padding:12px 13px;font-size:14.5px;line-height:1.62;
+    max-height:340px;overflow:auto;
+    touch-action:pan-y;
+  }
+  .send-link{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:44px;margin-top:10px;padding:0 16px;
+    border-radius:11px;background:var(--chip-on);color:var(--chip-on-ink);
+    text-decoration:none;font-weight:700;font-size:15px;
+  }
+  .hint{font-size:12.5px;color:var(--ink-soft);margin:8px 2px 0}
+  .all-card{background:var(--accent-soft);border-color:transparent}
+  .all-card .hint{margin:2px 0 0}
+  .log-item{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:11px 0;border-bottom:1px solid var(--line);
+  }
+  .log-item:last-child{border-bottom:0;padding-bottom:0}
+  .log-main{min-width:0;flex:1}
+  .log-text{font-size:14.5px;margin:0 0 3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .log-meta{font-size:12.5px;color:var(--ink-soft);margin:0;font-weight:400}
+  .del{
+    min-width:44px;min-height:44px;border:0;background:none;color:var(--ink-soft);
+    font-size:18px;cursor:pointer;border-radius:10px;line-height:1;
+  }
+  .del:active{background:var(--chip)}
+  .empty{color:var(--ink-soft);font-size:14px;margin:6px 0 0}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translateX(-50%) translateY(12px);
+    background:var(--chip-on);color:var(--chip-on-ink);
+    padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+    max-width:calc(100vw - 40px);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (min-width:760px){
+    .wrap{padding-top:34px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .two section{margin-bottom:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>지시실</h1>
+    <p class="sub">한 번 쓰면 클로드·제미나이·피클용 지시문으로 나눠 드려요.</p>
+  </header>
+
+  <section>
+    <h2>무엇을 시킬까요</h2>
+    <textarea id="text" placeholder="예: 오늘 반전사연 대본. 불륜설 소문이 도는 상황으로 시작하고, 반전은 세 단으로 꼬아 줘. 첫 15초에 확 잡아끄는 대사부터."></textarea>
+    <div class="targets" id="targets">
+      <button class="chip" data-target="claude" aria-pressed="true"><span class="dot"></span>클로드</button>
+      <button class="chip" data-target="gemini" aria-pressed="false"><span class="dot"></span>제미나이</button>
+      <button class="chip" data-target="muse" aria-pressed="false"><span class="dot"></span>뮤즈</button>
+      <button class="chip" data-target="me" aria-pressed="false"><span class="dot"></span>정연</button>
+      <button class="chip" data-target="jiseon" aria-pressed="false"><span class="dot"></span>지선 님 비서</button>
+    </div>
+    <button class="primary" id="make">지시 만들기</button>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>만들어진 지시</h2>
+      <div id="out"><p class="empty">아직 없어요. 위에 쓰고 '지시 만들기'를 눌러 주세요.</p></div>
+    </section>
+
+    <section>
+      <h2>보낸 지시 기록</h2>
+      <div id="log"><p class="empty">기록이 없어요.</p></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY_PREFIX = 'req-';
+  var textEl = document.getElementById('text');
+  var outEl = document.getElementById('out');
+  var logEl = document.getElementById('log');
+  var toastEl = document.getElementById('toast');
+  var makeBtn = document.getElementById('make');
+
+  var LABELS = {claude:'클로드', gemini:'제미나이', muse:'뮤즈', me:'정연', jiseon:'지선 님 비서'};
+
+  function pad(n){return n<10?'0'+n:''+n}
+  function nowLabel(d){
+    return d.getMonth()+1+'월 '+d.getDate()+'일 '+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1700);
+  }
+
+  // 지시문 틀
+  function buildClaude(q){
+    return [
+      '너는 한국 유튜브 채널 《귀로듣는오디오》의 반전 사연 라디오드라마 대본 작가다.',
+      '아래 지시안을 12/15에 확정한 v2 규칙(38~44분, 장면 6~9개, 대사 30~45자, 1분에 8~9마디, 궁금증 장치 6개, 불륜·관계 배신 단일 축, 0초 오프닝, 2단 이상 반전)에 맞춰 완성해라.',
+      '',
+      '[이번 회차 지시]',
+      q,
+      '',
+      '[내놓을 것]',
+      '1) 대본 전체(38~44분 분량) 2) 제목 후보 5개(후킹 우선, 길이에 얽매이지 말 것) 3) 3단 말풍선 썸네일 카피 4) 인물표(고정 호칭·고정 이미·대사 비중) 5) 장면표(장소·시간 카드) 6) 쇼츠 2편용 하이라이트 구간',
+      '',
+      '[금지]',
+      '- 해설·지문으로 반전 설명하지 말 것(인물 대사로 낼 것)',
+      '- 복선 없이 새 인물·새 사건으로 뒤집기',
+      '- AI 낭독투, 문어체, `실화` 표현'
+    ].join('\n');
+  }
+
+  function buildGemini(q){
+    return [
+      '한국어 라디오드라마 음성을 만들어 주세요.',
+      '',
+      '[낭독 원칙]',
+      'AI 낭독투·아나운서 톤 금지. 실제 사람이 감정을 실어 대화하는 자연스러운 억양과 호흡(따지는 말투·한숨·머뭇거림)을 살려 주세요. 기본 해설·설정 목성은 차분하고 묵직한 남성 목소리, 보통 대화 속도, 대사 사이 0.5초 호흡 여유.',
+      '',
+      '[이번 회차 내용과 요구]',
+      q,
+      '',
+      '[출력]',
+      '3분 안팎씩 분할 출력, 각 구간 1.5MB 이하, 구간 경계에 대사가 잘리지 않게.'
+    ].join('\n');
+  }
+
+  function buildMuse(q){
+    return [
+      '아래 내용으로 숏폼 영상을 만들어 줘.',
+      '',
+      '[기본]',
+      '- 세로 9:16, 30초 안밖(릴스·쇼츠·틱톡 공통)',
+      '- 제품 사진 나열 금지 — 사람이 실제로 쓰는 장면 중심',
+      '- 0~2초에 확 잡아끄는 장면부터, 자막은 읽기 쉽게 큰 글씨',
+      '- 배경음악은 차분하게, 제품 이름·가격이 화면에 보이게',
+      '',
+      '[이번 편 내용]',
+      q,
+      '',
+      '[마무리]',
+      '마지막 3초에 제품 컷과 함께 짧은 한마디 넣고, 로고·워터마크는 넣지 마.'
+    ].join('\n');
+  }
+
+  function buildMe(q){
+    return [
+      '[정연에게]',
+      q,
+      '',
+      '지시실에 적어 둔 대로 진행하고, 결과는 유튜브 URL이나 스크린샷으로 확인시켜 줘.'
+    ].join('\n');
+  }
+
+  function buildJiseon(q){
+    return [
+      '안녕하세요, 정연입니다. 희영 님이 전하실 말씀이 있어요.',
+      q,
+      '',
+      '이희영 님께 전달 부탁드리고, 회신 오면 알려 주세요.'
+    ].join('\n');
+  }
+
+  var BUILD = {claude:buildClaude, gemini:buildGemini, muse:buildMuse, me:buildMe, jiseon:buildJiseon};
+
+  function selectedTargets(){
+    return Array.prototype.slice.call(document.querySelectorAll('.chip[aria-pressed="true"]'))
+      .map(function(el){return el.getAttribute('data-target')});
+  }
+
+  document.getElementById('targets').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if(!chip) return;
+    var on = chip.getAttribute('aria-pressed') === 'true';
+    chip.setAttribute('aria-pressed', on ? 'false' : 'true');
+  });
+
+  function renderOut(q, targets){
+    outEl.innerHTML = '';
+
+    var hasAI = targets.some(function(t){return t === 'claude' || t === 'gemini' || t === 'muse'});
+    if(hasAI){
+      var all = document.createElement('div');
+      all.className = 'card all-card';
+      var allHead = document.createElement('div');
+      allHead.className = 'card-title';
+      allHead.textContent = '한 번에 맡기기';
+      var allBody = document.createElement('p');
+      allBody.className = 'hint';
+      allBody.textContent = '정연이 고른 AI들에 차례로 넣고, 결과만 모아서 보여 드려요.';
+      var allLink = document.createElement('a');
+      allLink.className = 'send-link';
+      allLink.setAttribute('href','prompt:지시실에 적어 둔 지시를 클로드·제미나이·뮤즈에 넣고 결과만 모아서 보여 줘');
+      allLink.textContent = '정연에게 한 번에 맡기기';
+      all.appendChild(allHead);
+      all.appendChild(allBody);
+      all.appendChild(allLink);
+      outEl.appendChild(all);
+    }
+    targets.forEach(function(t){
+      var card = document.createElement('div');
+      card.className = 'card';
+
+      var head = document.createElement('div');
+      head.className = 'card-head';
+
+      var title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = LABELS[t] + '용';
+      var badge = document.createElement('span');
+      badge.className = 'badge';
+      badge.textContent = '그대로 쓰기';
+      title.appendChild(badge);
+
+      var bodyText = BUILD[t](q);
+
+      head.appendChild(title);
+      card.appendChild(head);
+
+      var body = document.createElement('div');
+      body.className = 'body';
+      body.tabIndex = 0;
+      body.textContent = bodyText;
+      body.addEventListener('click', function(){
+        try{
+          var range = document.createRange();
+          range.selectNodeContents(body);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          toast('전체가 선택됐어요. 길게 눌러 복사하세요');
+        }catch(e){
+          toast('본문을 길게 눌러 복사해 주세요');
+        }
+      });
+      card.appendChild(body);
+
+      var hint = document.createElement('p');
+      hint.className = 'hint';
+      hint.textContent = '탭하면 전체 선택, 길게 눌러 복사하세요.';
+      card.appendChild(hint);
+
+      if(t === 'me' || t === 'jiseon'){
+        var a = document.createElement('a');
+        a.className = 'send-link';
+        a.setAttribute('href', t === 'me'
+          ? 'prompt:지시실에 적어 둔 지시대로 진행해 줘'
+          : 'prompt:지시실에 적어 둔 요청을 지선 님 비서에게 전해 줘');
+        a.textContent = t === 'me' ? '정연에게 바로 보내기' : '정연에게 전달 부탁하기';
+        card.appendChild(a);
+      }
+
+      outEl.appendChild(card);
+    });
+  }
+
+  function saveRequest(q, targets){
+    var id = KEY_PREFIX + Date.now();
+    var payload = {text:q, targets:targets, at:new Date().toISOString()};
+    try{ localStorage.setItem(id, JSON.stringify(payload)); }catch(e){}
+    return payload;
+  }
+
+  function renderLog(){
+    var keys = [];
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf(KEY_PREFIX)===0) keys.push(k);
+    }
+    keys.sort().reverse();
+    logEl.innerHTML = '';
+    if(!keys.length){
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = '기록이 없어요.';
+      logEl.appendChild(p);
+      return;
+    }
+    keys.slice(0,30).forEach(function(k){
+      var data;
+      try{ data = JSON.parse(localStorage.getItem(k)); }catch(e){ return; }
+      var item = document.createElement('div');
+      item.className = 'log-item';
+
+      var main = document.createElement('div');
+      main.className = 'log-main';
+      var tx = document.createElement('p');
+      tx.className = 'log-text';
+      tx.textContent = data.text || '';
+      var meta = document.createElement('p');
+      meta.className = 'log-meta';
+      var names = (data.targets||[]).map(function(t){return LABELS[t]||t}).join(' · ');
+      meta.textContent = names + ' · ' + nowLabel(new Date(data.at));
+      main.appendChild(tx);
+      main.appendChild(meta);
+
+      var del = document.createElement('button');
+      del.className = 'del';
+      del.type = 'button';
+      del.textContent = '×';
+      del.setAttribute('aria-label','기록 지우기');
+      del.addEventListener('click', function(){
+        try{ localStorage.removeItem(k); }catch(e){}
+        renderLog();
+        toast('기록을 지웠어요');
+      });
+
+      item.appendChild(main);
+      item.appendChild(del);
+      logEl.appendChild(item);
+    });
+  }
+
+  makeBtn.addEventListener('click', function(){
+    var q = textEl.value.trim();
+    var targets = selectedTargets();
+    if(!q){ toast('무엇을 시킬지 먼저 적어 주세요'); textEl.focus(); return; }
+    if(!targets.length){ toast('보낼 대상을 하나 이상 골라 주세요'); return; }
+    saveRequest(q, targets);
+    renderOut(q, targets);
+    renderLog();
+    toast('지시문을 만들었어요');
+  });
+
+  renderLog();
+})();
+</script>
+</body>
+</html>
