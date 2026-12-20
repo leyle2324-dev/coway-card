@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1ec">
 <title>지시실</title>
 <style>
   :root{
@@ -17,6 +18,7 @@
     --chip-on:#1d1c1a;
     --chip-on-ink:#fbf9f6;
     --shadow:0 1px 2px rgba(29,28,26,.06),0 6px 18px rgba(29,28,26,.05);
+    --tabbar-h:64px;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -34,6 +36,7 @@
     }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none!important}
   html,body{margin:0}
   body{
     background:var(--bg);
@@ -42,13 +45,12 @@
     font-size:16px;
     line-height:1.6;
     -webkit-text-size-adjust:100%;
-    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+    padding-bottom:calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));
   }
-  .wrap{max-width:760px;margin:0 auto;padding:22px 16px 0}
-  header{padding:6px 2px 18px}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 16px 0}
+  header{padding:6px 2px 14px}
   h1{
-    font-family:Jua,Pretendard,sans-serif;
-    font-size:26px;margin:0 0 4px;letter-spacing:-.2px;
+    font-size:24px;margin:0 0 4px;letter-spacing:-.2px;font-weight:800;
   }
   .sub{color:var(--ink-soft);font-size:14px;margin:0}
   section{
@@ -67,7 +69,6 @@
     border:1px solid var(--line);border-radius:12px;
     padding:12px 13px;
   }
-  textarea:focus-visible{}
   textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
   .targets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
   .chip{
@@ -102,12 +103,6 @@
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
   .card-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
   .badge{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
-  .copy{
-    min-height:44px;padding:0 14px;border-radius:10px;
-    border:1px solid var(--line);background:var(--bg);color:var(--ink);
-    font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;
-  }
-  .copy:active{transform:scale(.97)}
   .body{
     white-space:pre-wrap;word-break:break-word;
     background:var(--bg);border-radius:11px;
@@ -115,15 +110,18 @@
     max-height:340px;overflow:auto;
     touch-action:pan-y;
   }
-  .send-link{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:44px;margin-top:10px;padding:0 16px;
-    border-radius:11px;background:var(--chip-on);color:var(--chip-on-ink);
-    text-decoration:none;font-weight:700;font-size:15px;
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .btn{
+    min-height:44px;padding:0 14px;border-radius:11px;
+    font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+    border:1px solid var(--line);background:var(--bg);color:var(--ink);
   }
+  .btn:active{transform:scale(.97)}
+  .btn.dark{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+  .btn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn.danger{color:var(--ink-soft)}
   .hint{font-size:12.5px;color:var(--ink-soft);margin:8px 2px 0}
-  .all-card{background:var(--accent-soft);border-color:transparent}
-  .all-card .hint{margin:2px 0 0}
   .log-item{
     display:flex;align-items:flex-start;gap:10px;
     padding:11px 0;border-bottom:1px solid var(--line);
@@ -138,66 +136,149 @@
   }
   .del:active{background:var(--chip)}
   .empty{color:var(--ink-soft);font-size:14px;margin:6px 0 0}
+  /* 바로가기 목록 */
+  .sc-host{font-size:12.5px;color:var(--ink-soft);margin:0;word-break:break-all}
+  .field{display:block;margin-bottom:10px}
+  .field span{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin:0 0 4px}
+  .field input{
+    width:100%;min-height:46px;
+    font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:11px;padding:10px 12px;
+  }
+  .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  /* 하단 탭 */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    display:flex;
+    background:var(--surface);
+    border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);
+    box-shadow:0 -2px 12px rgba(29,28,26,.05);
+  }
+  .tab{
+    flex:1;min-height:var(--tabbar-h);
+    border:0;background:none;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+  }
+  .tab .tab-ico{font-size:20px;line-height:1.1}
+  .tab[aria-selected="true"]{color:var(--accent)}
+  .tab[aria-selected="true"] .tab-ico{transform:translateY(-1px)}
   .toast{
-    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));
     transform:translateX(-50%) translateY(12px);
     background:var(--chip-on);color:var(--chip-on-ink);
     padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;
     opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
-    max-width:calc(100vw - 40px);
+    max-width:calc(100vw - 40px);z-index:30;text-align:center;
   }
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media (min-width:760px){
-    .wrap{padding-top:34px}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .two section{margin-bottom:0}
+    .wrap{padding-top:24px}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>지시실</h1>
-    <p class="sub">한 번 쓰면 클로드·제미나이·피클용 지시문으로 나눠 드려요.</p>
-  </header>
 
-  <section>
-    <h2>무엇을 시킬까요</h2>
-    <textarea id="text" placeholder="예: 오늘 반전사연 대본. 불륜설 소문이 도는 상황으로 시작하고, 반전은 세 단으로 꼬아 줘. 첫 15초에 확 잡아끄는 대사부터."></textarea>
-    <div class="targets" id="targets">
-      <button class="chip" data-target="claude" aria-pressed="true"><span class="dot"></span>클로드</button>
-      <button class="chip" data-target="gemini" aria-pressed="false"><span class="dot"></span>제미나이</button>
-      <button class="chip" data-target="muse" aria-pressed="false"><span class="dot"></span>뮤즈</button>
-      <button class="chip" data-target="me" aria-pressed="false"><span class="dot"></span>정연</button>
-      <button class="chip" data-target="jiseon" aria-pressed="false"><span class="dot"></span>지선 님 비서</button>
-    </div>
-    <button class="primary" id="make">지시 만들기</button>
-  </section>
+  <!-- ───────────── 지시 탭 ───────────── -->
+  <main id="tab-jisi" class="tab-panel">
+    <header>
+      <h1>지시실</h1>
+      <p class="sub">한 번 쓰면 클로드·제미나이·뮤즈·정연·지선 님 비서용 지시문으로 나눠 드려요.</p>
+    </header>
 
-  <div class="two">
+    <section>
+      <h2>무엇을 시킬까요</h2>
+      <textarea id="text" placeholder="예: 오늘 반전사연 대본. 불륜설 소문이 도는 상황으로 시작하고, 반전은 세 단으로 꼬아 줘. 첫 15초에 확 잡아끄는 대사부터."></textarea>
+      <div class="targets" id="targets">
+        <button type="button" class="chip" data-target="claude" aria-pressed="true"><span class="dot"></span>클로드</button>
+        <button type="button" class="chip" data-target="gemini" aria-pressed="false"><span class="dot"></span>제미나이</button>
+        <button type="button" class="chip" data-target="muse" aria-pressed="false"><span class="dot"></span>뮤즈</button>
+        <button type="button" class="chip" data-target="me" aria-pressed="false"><span class="dot"></span>정연</button>
+        <button type="button" class="chip" data-target="jiseon" aria-pressed="false"><span class="dot"></span>지선 님 비서</button>
+      </div>
+      <button type="button" class="primary" id="make">한 번에 만들기</button>
+    </section>
+
     <section>
       <h2>만들어진 지시</h2>
-      <div id="out"><p class="empty">아직 없어요. 위에 쓰고 '지시 만들기'를 눌러 주세요.</p></div>
+      <div id="out"><p class="empty">아직 없어요. 위에 쓰고 '한 번에 만들기'를 눌러 주세요.</p></div>
     </section>
 
     <section>
       <h2>보낸 지시 기록</h2>
       <div id="log"><p class="empty">기록이 없어요.</p></div>
     </section>
-  </div>
+  </main>
+
+  <!-- ───────────── 바로가기 탭 ───────────── -->
+  <main id="tab-links" class="tab-panel" hidden>
+    <header>
+      <h1>바로가기</h1>
+      <p class="sub">앱 안에서 바로 열어 채팅해요. 로그인은 한 번 하면 이 폰에만 유지돼요.</p>
+    </header>
+
+    <section>
+      <h2>내 AI 바로가기</h2>
+      <div id="shortcuts"></div>
+      <p class="hint">계정 로그인은 각 사이트에서 직접 해 주세요. 구글 같은 로그인이 앱 안에서 막히면 '브라우저로'를 눌러 폰 브라우저에서 로그인한 뒤 다시 열어 보세요.</p>
+    </section>
+
+    <section>
+      <h2>바로가기 추가</h2>
+      <label class="field"><span>이름</span>
+        <input id="newName" type="text" autocomplete="off" placeholder="예: 뮤즈">
+      </label>
+      <label class="field"><span>주소</span>
+        <input id="newUrl" type="url" autocomplete="off" inputmode="url" placeholder="https://muse.ai/">
+      </label>
+      <button type="button" class="primary" id="addShortcut">+ 바로가기 추가</button>
+    </section>
+  </main>
 </div>
-<div class="toast" id="toast"></div>
+
+<nav class="tabbar" aria-label="화면 전환">
+  <button type="button" class="tab" data-tab="jisi" aria-selected="true">
+    <span class="tab-ico" aria-hidden="true">📝</span>지시
+  </button>
+  <button type="button" class="tab" data-tab="links" aria-selected="false">
+    <span class="tab-ico" aria-hidden="true">💬</span>바로가기
+  </button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
+  'use strict';
+
+  // ───────── 안드로이드 다리 ─────────
+  // 앱(WebView) 안에서는 window.Android 가 있고, PC 브라우저 미리보기에서는 없다.
+  var ANDROID = (typeof window.Android !== 'undefined' && window.Android) ? window.Android : null;
+
   var KEY_PREFIX = 'req-';
+  var SHORTCUTS_KEY = 'jisi-shortcuts-v1';
+
   var textEl = document.getElementById('text');
   var outEl = document.getElementById('out');
   var logEl = document.getElementById('log');
   var toastEl = document.getElementById('toast');
   var makeBtn = document.getElementById('make');
+  var shortcutsEl = document.getElementById('shortcuts');
 
   var LABELS = {claude:'클로드', gemini:'제미나이', muse:'뮤즈', me:'정연', jiseon:'지선 님 비서'};
+  var SITE = {
+    claude:'https://claude.ai/new',
+    gemini:'https://gemini.google.com/app',
+    muse:'https://muse.ai/'
+  };
+
+  // 기본 바로가기 (뮤즈 = Meta Muse, muse.ai)
+  var DEFAULT_SHORTCUTS = [
+    {id:'claude', name:'클로드', url:'https://claude.ai/new', builtin:true},
+    {id:'gemini', name:'제미나이', url:'https://gemini.google.com/app', builtin:true},
+    {id:'muse', name:'뮤즈 (Muse AI)', url:'https://muse.ai/', builtin:true}
+  ];
 
   function pad(n){return n<10?'0'+n:''+n}
   function nowLabel(d){
@@ -209,10 +290,10 @@
     toastEl.textContent=msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1700);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1900);
   }
 
-  // 지시문 틀
+  // ───────── 지시문 틀 (미니앱 지시실과 같은 내용) ─────────
   function buildClaude(q){
     return [
       '너는 한국 유튜브 채널 《귀로듣는오디오》의 반전 사연 라디오드라마 대본 작가다.',
@@ -284,6 +365,88 @@
 
   var BUILD = {claude:buildClaude, gemini:buildGemini, muse:buildMuse, me:buildMe, jiseon:buildJiseon};
 
+  // ───────── 복사·보내기 ─────────
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed';
+      ta.style.top='-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function copyText(text, quiet){
+    if(ANDROID && typeof ANDROID.copy === 'function'){
+      ANDROID.copy(text);
+      if(!quiet) toast('복사했어요');
+      return;
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        if(!quiet) toast('복사했어요');
+      }, function(){
+        var ok = legacyCopy(text);
+        if(!quiet) toast(ok ? '복사했어요' : '복사가 안 됐어요. 본문을 길게 눌러 복사해 주세요');
+      });
+      return;
+    }
+    var ok = legacyCopy(text);
+    if(!quiet) toast(ok ? '복사했어요' : '복사가 안 됐어요. 본문을 길게 눌러 복사해 주세요');
+  }
+
+  function openSite(t){
+    var url = SITE[t];
+    if(!url) return;
+    if(ANDROID && typeof ANDROID.openShortcut === 'function'){
+      ANDROID.openShortcut(url, LABELS[t]);
+    }else if(typeof window.open === 'function'){
+      window.open(url, '_blank');
+    }
+  }
+
+  function sendToTarget(t, text){
+    if(!ANDROID || typeof ANDROID.sendTo !== 'function'){
+      copyText(text, true);
+      toast('PC 미리보기예요 — 복사만 해 두었어요');
+      return;
+    }
+    var result;
+    try{ result = ANDROID.sendTo(text, t); }catch(e){ result = 'fallback'; }
+
+    if(result === 'direct'){
+      toast(LABELS[t] + ' 앱으로 보냈어요');
+    }else if(result === 'fallback'){
+      // 대상 앱이 없으면 자바 쪽에서 이미 복사해 두었다. 이어서 사이트를 열어 준다.
+      toast('앱이 없어 복사했어요. 열린 사이트에 붙여넣어 주세요');
+      openSite(t);
+    }
+    // 'chooser' 는 안드로이드 공유 시트가 이미 떠 있다.
+  }
+
+  function shareTarget(t, text){
+    if(ANDROID && typeof ANDROID.share === 'function'){
+      ANDROID.share(text, LABELS[t] + '에게 보낼 지시문');
+      return;
+    }
+    copyText(text, true);
+    toast('PC 미리보기예요 — 복사만 해 두었어요');
+  }
+
+  function openPickleApp(){
+    if(ANDROID && typeof ANDROID.openPickle === 'function'){
+      ANDROID.openPickle();
+    }else{
+      toast('앱에서만 피클 앱을 열 수 있어요');
+    }
+  }
+
+  // ───────── 대상 칩·지시 만들기 ─────────
   function selectedTargets(){
     return Array.prototype.slice.call(document.querySelectorAll('.chip[aria-pressed="true"]'))
       .map(function(el){return el.getAttribute('data-target')});
@@ -296,35 +459,24 @@
     chip.setAttribute('aria-pressed', on ? 'false' : 'true');
   });
 
+  function makeButton(label, cls, onClick){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ' + cls;
+    b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+
   function renderOut(q, targets){
     outEl.innerHTML = '';
 
-    var hasAI = targets.some(function(t){return t === 'claude' || t === 'gemini' || t === 'muse'});
-    if(hasAI){
-      var all = document.createElement('div');
-      all.className = 'card all-card';
-      var allHead = document.createElement('div');
-      allHead.className = 'card-title';
-      allHead.textContent = '한 번에 맡기기';
-      var allBody = document.createElement('p');
-      allBody.className = 'hint';
-      allBody.textContent = '정연이 고른 AI들에 차례로 넣고, 결과만 모아서 보여 드려요.';
-      var allLink = document.createElement('a');
-      allLink.className = 'send-link';
-      allLink.setAttribute('href','prompt:지시실에 적어 둔 지시를 클로드·제미나이·뮤즈에 넣고 결과만 모아서 보여 줘');
-      allLink.textContent = '정연에게 한 번에 맡기기';
-      all.appendChild(allHead);
-      all.appendChild(allBody);
-      all.appendChild(allLink);
-      outEl.appendChild(all);
-    }
     targets.forEach(function(t){
       var card = document.createElement('div');
       card.className = 'card';
 
       var head = document.createElement('div');
       head.className = 'card-head';
-
       var title = document.createElement('div');
       title.className = 'card-title';
       title.textContent = LABELS[t] + '용';
@@ -332,11 +484,10 @@
       badge.className = 'badge';
       badge.textContent = '그대로 쓰기';
       title.appendChild(badge);
-
-      var bodyText = BUILD[t](q);
-
       head.appendChild(title);
       card.appendChild(head);
+
+      var bodyText = BUILD[t](q);
 
       var body = document.createElement('div');
       body.className = 'body';
@@ -349,27 +500,43 @@
           var sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
-          toast('전체가 선택됐어요. 길게 눌러 복사하세요');
+          toast('전체가 선택됐어요. 복사 버튼을 누르세요');
         }catch(e){
-          toast('본문을 길게 눌러 복사해 주세요');
+          toast('복사 버튼을 눌러 주세요');
         }
       });
       card.appendChild(body);
 
-      var hint = document.createElement('p');
-      hint.className = 'hint';
-      hint.textContent = '탭하면 전체 선택, 길게 눌러 복사하세요.';
-      card.appendChild(hint);
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+
+      actions.appendChild(makeButton('복사', 'light', function(){
+        copyText(bodyText);
+      }));
 
       if(t === 'me' || t === 'jiseon'){
-        var a = document.createElement('a');
-        a.className = 'send-link';
-        a.setAttribute('href', t === 'me'
-          ? 'prompt:지시실에 적어 둔 지시대로 진행해 줘'
-          : 'prompt:지시실에 적어 둔 요청을 지선 님 비서에게 전해 줘');
-        a.textContent = t === 'me' ? '정연에게 바로 보내기' : '정연에게 전달 부탁하기';
-        card.appendChild(a);
+        actions.appendChild(makeButton('공유', 'dark', function(){
+          shareTarget(t, bodyText);
+        }));
+        actions.appendChild(makeButton('피클 앱 열기', 'light', openPickleApp));
+      }else{
+        actions.appendChild(makeButton('앱으로 보내기', 'dark', function(){
+          sendToTarget(t, bodyText);
+        }));
+        actions.appendChild(makeButton('사이트 열기', 'accent', function(){
+          openSite(t);
+        }));
       }
+      card.appendChild(actions);
+
+      var hint = document.createElement('p');
+      hint.className = 'hint';
+      if(t === 'me' || t === 'jiseon'){
+        hint.textContent = '피클은 보안 폴더 안에서 열려서 앱에서 바로 넣기 어려워요. 복사한 뒤 피클 앱에 붙여넣어 주세요.';
+      }else{
+        hint.textContent = '앱이 설치되어 있으면 그 앱으로 보내고, 없으면 복사한 뒤 사이트를 열어요.';
+      }
+      card.appendChild(hint);
 
       outEl.appendChild(card);
     });
@@ -441,9 +608,165 @@
     renderOut(q, targets);
     renderLog();
     toast('지시문을 만들었어요');
+    // 결과 카드가 보이도록 살짝 내려 준다.
+    var outSection = outEl.closest('section');
+    if(outSection && outSection.scrollIntoView){
+      try{ outSection.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
+    }
   });
 
+  // ───────── 바로가기 ─────────
+  function cloneShortcut(s){
+    return {id:s.id, name:s.name, url:s.url, builtin:!!s.builtin};
+  }
+
+  function loadShortcuts(){
+    var list = null;
+    try{
+      var raw = localStorage.getItem(SHORTCUTS_KEY);
+      if(raw){
+        var parsed = JSON.parse(raw);
+        if(Object.prototype.toString.call(parsed) === '[object Array]') list = parsed;
+      }
+    }catch(e){ list = null; }
+    if(!list){
+      list = DEFAULT_SHORTCUTS.map(cloneShortcut);
+      saveShortcuts(list);
+      return list;
+    }
+    // 기본 바로가기가 빠져 있으면 다시 넣어 준다(기본은 항상 유지).
+    DEFAULT_SHORTCUTS.forEach(function(d){
+      var has = list.some(function(x){ return x && x.id === d.id; });
+      if(!has) list.unshift(cloneShortcut(d));
+    });
+    return list.filter(function(x){ return x && x.name && x.url; });
+  }
+
+  function saveShortcuts(list){
+    try{ localStorage.setItem(SHORTCUTS_KEY, JSON.stringify(list)); }catch(e){}
+  }
+
+  var shortcuts = loadShortcuts();
+
+  function hostOf(url){
+    try{ return new URL(url).host; }catch(e){ return url; }
+  }
+
+  function normalizeUrl(input){
+    var u = (input || '').trim();
+    if(!u) return '';
+    if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try{
+      var p = new URL(u);
+      if(p.protocol !== 'http:' && p.protocol !== 'https:') return '';
+      if(!p.host) return '';
+      return p.href;
+    }catch(e){ return ''; }
+  }
+
+  function renderShortcuts(){
+    shortcutsEl.innerHTML = '';
+    if(!shortcuts.length){
+      var p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = '바로가기가 없어요. 아래에서 추가해 주세요.';
+      shortcutsEl.appendChild(p);
+      return;
+    }
+    shortcuts.forEach(function(sc){
+      var card = document.createElement('div');
+      card.className = 'card';
+
+      var head = document.createElement('div');
+      head.className = 'card-head';
+      var title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = sc.name;
+      if(sc.builtin){
+        var badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = '기본';
+        title.appendChild(badge);
+      }
+      head.appendChild(title);
+      card.appendChild(head);
+
+      var host = document.createElement('p');
+      host.className = 'sc-host';
+      host.textContent = hostOf(sc.url);
+      card.appendChild(host);
+
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+
+      actions.appendChild(makeButton('열기', 'dark', function(){
+        if(ANDROID && typeof ANDROID.openShortcut === 'function'){
+          ANDROID.openShortcut(sc.url, sc.name);
+        }else{
+          window.open(sc.url, '_blank');
+        }
+      }));
+      actions.appendChild(makeButton('브라우저로', 'light', function(){
+        if(ANDROID && typeof ANDROID.openExternal === 'function'){
+          ANDROID.openExternal(sc.url);
+        }else{
+          window.open(sc.url, '_blank');
+        }
+      }));
+      if(!sc.builtin){
+        actions.appendChild(makeButton('삭제', 'danger', function(){
+          shortcuts = shortcuts.filter(function(x){ return x.id !== sc.id; });
+          saveShortcuts(shortcuts);
+          renderShortcuts();
+          toast('바로가기를 지웠어요');
+        }));
+      }
+      card.appendChild(actions);
+      shortcutsEl.appendChild(card);
+    });
+  }
+
+  document.getElementById('addShortcut').addEventListener('click', function(){
+    var nameEl = document.getElementById('newName');
+    var urlEl = document.getElementById('newUrl');
+    var name = nameEl.value.trim();
+    var url = normalizeUrl(urlEl.value);
+    if(!name){ toast('이름을 적어 주세요'); nameEl.focus(); return; }
+    if(!url){ toast('주소를 https:// 부터 바르게 적어 주세요'); urlEl.focus(); return; }
+    var dup = shortcuts.some(function(x){ return x.url === url; });
+    if(dup){ toast('이미 있는 바로가기예요'); return; }
+    shortcuts.push({id:'u' + Date.now(), name:name, url:url, builtin:false});
+    saveShortcuts(shortcuts);
+    nameEl.value = '';
+    urlEl.value = '';
+    renderShortcuts();
+    toast('바로가기를 추가했어요');
+  });
+
+  // ───────── 하단 탭 ─────────
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+
+  function switchTab(name){
+    tabs.forEach(function(t){
+      t.setAttribute('aria-selected', t.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    panels.forEach(function(p){
+      p.hidden = p.id !== 'tab-' + name;
+    });
+    window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      switchTab(t.getAttribute('data-tab'));
+    });
+  });
+
+  // ───────── 시작 ─────────
   renderLog();
+  renderShortcuts();
+  switchTab('jisi'); // 첫 화면은 항상 지시 탭
 })();
 </script>
 </body>
