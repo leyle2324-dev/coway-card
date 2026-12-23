@@ -3,297 +3,846 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1ec">
-<title>지시실</title>
+<meta name="theme-color" content="#f2f4f7">
+<title>지시실 v2 · AI 드림팀 작업실</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310b981'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3E%EC%A7%80%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#f4f1ec;
+    --bg:#f2f4f7;
     --surface:#ffffff;
-    --ink:#1d1c1a;
-    --ink-soft:#635e57;
-    --line:#e2ddd5;
-    --accent:#b4472f;
-    --accent-soft:#f7e6e0;
-    --chip:#efeae2;
-    --chip-on:#1d1c1a;
-    --chip-on-ink:#fbf9f6;
-    --shadow:0 1px 2px rgba(29,28,26,.06),0 6px 18px rgba(29,28,26,.05);
-    --tabbar-h:64px;
+    --surface-2:#f7f8fa;
+    --ink:#171a1f;
+    --ink-soft:#667085;
+    --ink-faint:#98a1ad;
+    --line:#e6e9ee;
+    --line-strong:#d5dbe3;
+    --mint:#10b981;
+    --mint-ink:#0a7d5a;
+    --mint-soft:#e7f7f0;
+    --amber:#f59e0b;
+    --amber-ink:#a15c00;
+    --amber-soft:#fff4df;
+    --gray-soft:#eef0f4;
+    --gray-ink:#7a828f;
+    --blue-soft:#e8f0fe;
+    --blue-ink:#2563eb;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#171614;
-      --surface:#211f1c;
-      --ink:#f2ede6;
-      --ink-soft:#a9a29a;
-      --line:#332f2a;
-      --accent:#e88a6f;
-      --accent-soft:#3a2620;
-      --chip:#2a2724;
-      --chip-on:#f2ede6;
-      --chip-on-ink:#171614;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
-    }
-  }
-  *{box-sizing:border-box}
-  [hidden]{display:none!important}
-  html,body{margin:0}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{-webkit-text-size-adjust:100%}
   body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:Pretendard,-apple-system,system-ui,sans-serif;
-    font-size:16px;
-    line-height:1.6;
-    -webkit-text-size-adjust:100%;
-    padding-bottom:calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom));
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif;
+    font-size:16px;line-height:1.55;
+    padding-bottom:calc(118px + env(safe-area-inset-bottom));
   }
-  .wrap{max-width:760px;margin:0 auto;padding:14px 16px 0}
-  header{padding:6px 2px 14px}
-  h1{
-    font-size:24px;margin:0 0 4px;letter-spacing:-.2px;font-weight:800;
-  }
-  .sub{color:var(--ink-soft);font-size:14px;margin:0}
-  section{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:16px;
-    margin-bottom:14px;
-    box-shadow:var(--shadow);
-  }
-  h2{font-size:14px;font-weight:700;color:var(--ink-soft);margin:0 0 10px;letter-spacing:.2px}
-  textarea{
-    width:100%;min-height:120px;resize:vertical;
-    font-family:inherit;font-size:16px;line-height:1.6;
-    color:var(--ink);background:var(--bg);
-    border:1px solid var(--line);border-radius:12px;
-    padding:12px 13px;
-  }
-  textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-  .targets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
-  .chip{
-    min-height:44px;padding:0 15px;
-    display:inline-flex;align-items:center;gap:7px;
-    border-radius:999px;border:1px solid var(--line);
-    background:var(--chip);color:var(--ink);
-    font-family:inherit;font-size:15px;font-weight:600;
-    cursor:pointer;transition:transform .08s ease,background .15s ease,color .15s ease;
-  }
-  .chip:active{transform:scale(.97)}
-  .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
-  .chip .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.45}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .app{max-width:1000px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 0}
+
+  /* ── 머리말 ── */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 4px 14px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{width:38px;height:38px;border-radius:13px;flex:none;background:linear-gradient(140deg,#16c493,#0b8f6c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;box-shadow:0 6px 14px rgba(16,185,129,.28)}
+  .brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.25;display:flex;align-items:center;gap:6px}
+  .brand .tag{font-size:10.5px;font-weight:800;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:2px 7px}
+  .brand p{margin:1px 0 0;font-size:12.5px;color:var(--ink-soft);font-weight:600}
+  .today{font-size:12px;font-weight:800;color:var(--ink-soft);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 11px;white-space:nowrap;flex:none}
+
+  /* ── 판 · 카드 ── */
+  .dash,.two-col{display:flex;flex-direction:column;gap:14px}
+  .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);min-width:0}
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .card-title{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .card-sub{font-size:12px;color:var(--ink-faint);font-weight:700;white-space:nowrap}
+  .hint{font-size:12px;color:var(--ink-soft);margin:10px 2px 0;line-height:1.5;word-break:keep-all}
+  .empty{color:var(--ink-soft);font-size:13.5px;margin:4px 0 0;line-height:1.55;word-break:keep-all}
+
+  /* ── 현재 발주 ── */
+  .order-card{background:radial-gradient(130% 120% at 100% 0%,#e3f8f0 0%,#ffffff 48%,#ffffff 100%);border-color:#d6eee5}
+  .order-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--mint-ink);background:var(--mint-soft);border-radius:999px;padding:4px 10px 4px 9px}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  .pct{font-size:12.5px;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  .pct b{font-size:21px;font-weight:800;color:var(--mint-ink);letter-spacing:-.02em;margin-left:2px}
+  .order-title{margin:0 0 12px;font-size:20px;line-height:1.35;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+  .meta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+  .meta{background:var(--surface-2);border-radius:13px;padding:9px 10px;min-width:0}
+  .meta span{display:block;font-size:11px;font-weight:800;color:var(--ink-faint);margin-bottom:2px}
+  .meta p{margin:0;font-size:12.5px;font-weight:700;line-height:1.4;word-break:keep-all}
+  .progress{height:10px;border-radius:999px;background:#e6ecef;overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2dd4a4,#10b981);transition:width .45s cubic-bezier(.22,.8,.3,1)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .minichip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--gray-soft);color:var(--gray-ink)}
+  .minichip i{width:7px;height:7px;border-radius:50%}
+  .minichip.run{background:var(--amber-soft);color:var(--amber-ink)}
+  .minichip.done{background:var(--mint-soft);color:var(--mint-ink)}
+  .order-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:11px;border-top:1px dashed var(--line-strong)}
+  .file{min-width:0}
+  .file-name{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .file-time{display:block;font-size:11.5px;color:var(--ink-faint);font-weight:700}
+  .linkbtn{border:0;background:none;padding:6px 2px;font-size:13.5px;font-weight:800;color:var(--mint-ink);white-space:nowrap;border-radius:8px;flex:none}
+  .linkbtn:active{opacity:.6}
+
+  /* ── 팀 상태 ── */
+  .agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .agent{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--surface-2);border:1px solid transparent;border-radius:16px;padding:11px 12px 12px;transition:transform .08s ease,border-color .15s ease,background .15s ease}
+  .agent:active{transform:scale(.98)}
+  .agent.run{border-color:#f6dca6;background:#fffaf0}
+  .agent.done{border-color:#c4ebdc;background:#f2fbf7}
+  .agent-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .avatar{position:relative;width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800;flex:none}
+  .avatar i{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid #fff}
+  .agent-name{display:block;font-size:14px;font-weight:800;line-height:1.3}
+  .agent-duty{display:block;font-size:11.5px;color:var(--ink-soft);font-weight:700;line-height:1.35;margin-top:1px;word-break:keep-all}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .badge i{width:6px;height:6px;border-radius:50%;background:currentColor}
+  .badge.wait{background:var(--gray-soft);color:var(--gray-ink)}
+  .badge.run{background:var(--amber-soft);color:var(--amber-ink)}
+  .badge.done{background:var(--mint-soft);color:var(--mint-ink)}
+
+  /* ── 역할 릴레이 ── */
+  .relay{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .relay li{margin:0;padding:0}
+  .relay-item{position:relative;display:flex;gap:11px;align-items:flex-start;padding:9px 10px;border-radius:14px;border:0;background:none;text-align:left;width:100%;transition:background .15s ease}
+  .relay-item:active{background:var(--surface-2)}
+  .relay-item.current{background:var(--mint-soft)}
+  .relay-item:not(:last-child)::before{content:"";position:absolute;left:24px;top:39px;bottom:-7px;width:2px;background:var(--line-strong)}
+  .relay-item.done:not(:last-child)::before{background:#bfe8d8}
+  .relay-step{position:relative;z-index:1;flex:none;width:28px;height:28px;border-radius:50%;background:var(--gray-soft);color:var(--ink-soft);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .relay-item.done .relay-step{background:var(--mint);color:#fff}
+  .relay-item.run .relay-step{background:var(--amber);color:#fff}
+  .relay-main{flex:1;min-width:0}
+  .relay-name{display:block;font-size:14px;font-weight:800;line-height:1.35;word-break:keep-all}
+  .relay-name small{font-size:12px;font-weight:700;color:var(--ink-soft);margin-left:5px}
+  .relay-desc{display:block;font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.4;margin-top:1px;word-break:keep-all}
+
+  /* ── 검수 관문 ── */
+  .gate-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+  .gate-row{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .seg{display:inline-flex;background:var(--gray-soft);border-radius:999px;padding:3px;flex:none}
+  .seg button{border:0;background:transparent;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;color:var(--ink-soft);min-height:28px;line-height:1.2}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.16)}
+  .gate-desc{flex:1;min-width:0;margin:0;font-size:12px;line-height:1.45;color:var(--ink-soft);font-weight:600;word-break:keep-all;overflow-wrap:break-word}
+  .checks{display:flex;flex-direction:column;gap:7px}
+  .check{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface-2);border-radius:13px;padding:10px 11px;min-height:44px;transition:transform .08s ease,background .15s ease,border-color .15s ease}
+  button.check:active{transform:scale(.985)}
+  .mode-pill{flex:none;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--gray-soft);color:var(--gray-ink);line-height:1.5}
+  .check-label{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.35;word-break:keep-all}
+  .check-res{flex:none;font-size:12.5px;font-weight:800;color:var(--ink-faint);white-space:nowrap}
+  .check.ok{background:var(--mint-soft);border-color:#bfe8d8}
+  .check.ok .mode-pill{background:#c9efe0;color:var(--mint-ink)}
+  .check.ok .check-res{color:var(--mint-ink)}
+
+  /* ── 산출물 ── */
+  .out-list{display:flex;flex-direction:column;gap:8px}
+  .out{display:flex;align-items:center;gap:10px;background:var(--surface-2);border-radius:13px;padding:9px 11px}
+  .out-ico{flex:none;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;background:var(--blue-soft);color:var(--blue-ink)}
+  .out-main{flex:1;min-width:0}
+  .out-name{display:block;font-size:12.5px;font-weight:700;line-height:1.35;word-break:break-all}
+  .out-kind{display:block;font-size:11.5px;color:var(--ink-faint);font-weight:600;line-height:1.3}
+  .order-actions{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}
+
+  /* ── 단추 ── */
+  .btn{min-height:46px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px;font-weight:800;color:var(--ink);padding:0 12px;transition:transform .08s ease,filter .1s ease}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--mint);border-color:var(--mint);color:#fff;box-shadow:0 6px 16px rgba(16,185,129,.25)}
+  .btn.primary:active{filter:brightness(.96)}
+  .btn.big{width:100%;min-height:52px;font-size:16px;margin-top:6px}
+  .btn.small{min-height:36px;font-size:12.5px;padding:0 12px;border-radius:11px}
+  .btn.wide{grid-column:1/-1}
+
+  /* ── 새 발주 ── */
+  .field{display:block;margin-bottom:11px}
+  .field span{display:block;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-bottom:5px}
+  .field input{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line-strong);background:var(--surface-2);padding:0 13px;font-size:15px;font-weight:600}
+  .field input:focus{outline:2px solid var(--mint);outline-offset:1px;background:#fff}
+  .field input::placeholder{color:var(--ink-faint);font-weight:500}
+  .drive-card{background:linear-gradient(180deg,#f4faff,#ffffff)}
+  .steps{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6;color:var(--ink);font-weight:500;word-break:keep-all}
+  .steps li{margin-bottom:5px}
+  .steps b{font-weight:800}
+  .result-file{margin:0 0 2px;font-size:15px;font-weight:800;word-break:break-all}
+  .result-meta{margin:0 0 10px;font-size:12px;color:var(--ink-soft);font-weight:600}
+  .pre{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12.5px;line-height:1.6;font-family:inherit;max-height:300px;overflow:auto;margin:0 0 10px}
+  .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+  /* ── 지시·바로가기 ── */
+  .shortcuts{display:flex;flex-direction:column;gap:8px}
+  .shortcut{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:9px 12px;text-decoration:none;color:var(--ink);font-weight:700}
+  .shortcut:active{transform:scale(.99)}
+  .sc-ico{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:none}
+  .shortcut .mid{flex:1;min-width:0}
+  .shortcut b{display:block;font-size:14px;line-height:1.3}
+  .shortcut small{display:block;font-size:11.5px;color:var(--ink-soft);font-weight:600;line-height:1.3}
+  .shortcut .go{color:var(--ink-faint);font-weight:800}
+  #cmdText{width:100%;min-height:112px;resize:vertical;border-radius:13px;border:1px solid var(--line-strong);background:var(--surface-2);padding:11px 12px;font-size:15px;line-height:1.6}
+  #cmdText:focus{outline:2px solid var(--mint);outline-offset:1px;background:#fff}
+  #cmdText::placeholder{color:var(--ink-faint)}
+  .targets{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+  .chip{min-height:40px;padding:0 13px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-2);font-size:14px;font-weight:700}
+  .chip[aria-pressed="true"]{background:#1b2430;color:#fff;border-color:#1b2430}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.45}
   .chip[aria-pressed="true"] .dot{opacity:1}
-  .primary{
-    width:100%;min-height:52px;margin-top:14px;
-    border:0;border-radius:13px;cursor:pointer;
-    background:var(--accent);color:#fff;
-    font-family:inherit;font-size:17px;font-weight:700;
-    transition:transform .08s ease,filter .15s ease;
-  }
-  .primary:active{transform:scale(.99);filter:brightness(.95)}
-  .primary[disabled]{opacity:.45;cursor:default}
-  .card{
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:14px;
-    margin-bottom:12px;
-    background:var(--surface);
-  }
-  .card:last-child{margin-bottom:0}
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-  .card-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px}
-  .badge{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
-  .body{
-    white-space:pre-wrap;word-break:break-word;
-    background:var(--bg);border-radius:11px;
-    padding:12px 13px;font-size:14.5px;line-height:1.62;
-    max-height:340px;overflow:auto;
-    touch-action:pan-y;
-  }
-  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .btn{
-    min-height:44px;padding:0 14px;border-radius:11px;
-    font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;
-    display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
-    border:1px solid var(--line);background:var(--bg);color:var(--ink);
-  }
-  .btn:active{transform:scale(.97)}
-  .btn.dark{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
-  .btn.accent{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .btn.danger{color:var(--ink-soft)}
-  .hint{font-size:12.5px;color:var(--ink-soft);margin:8px 2px 0}
-  .log-item{
-    display:flex;align-items:flex-start;gap:10px;
-    padding:11px 0;border-bottom:1px solid var(--line);
-  }
+  .cmd-card{border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:10px;background:#fff}
+  .cmd-card:last-child{margin-bottom:0}
+  .cmd-card .card-head{margin-bottom:8px}
+  .body{white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border-radius:11px;padding:11px 12px;font-size:13px;line-height:1.62;max-height:300px;overflow:auto;border:1px solid var(--line)}
+  .send-link{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:9px;padding:0 15px;border-radius:11px;background:#1b2430;color:#fff;text-decoration:none;font-weight:800;font-size:13.5px}
+  .log-item{display:flex;align-items:flex-start;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
   .log-item:last-child{border-bottom:0;padding-bottom:0}
   .log-main{min-width:0;flex:1}
-  .log-text{font-size:14.5px;margin:0 0 3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .log-meta{font-size:12.5px;color:var(--ink-soft);margin:0;font-weight:400}
-  .del{
-    min-width:44px;min-height:44px;border:0;background:none;color:var(--ink-soft);
-    font-size:18px;cursor:pointer;border-radius:10px;line-height:1;
-  }
-  .del:active{background:var(--chip)}
-  .empty{color:var(--ink-soft);font-size:14px;margin:6px 0 0}
-  /* 바로가기 목록 */
-  .sc-host{font-size:12.5px;color:var(--ink-soft);margin:0;word-break:break-all}
-  .field{display:block;margin-bottom:10px}
-  .field span{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin:0 0 4px}
-  .field input{
-    width:100%;min-height:46px;
-    font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg);
-    border:1px solid var(--line);border-radius:11px;padding:10px 12px;
-  }
-  .field input:focus{outline:2px solid var(--accent);outline-offset:1px}
-  /* 하단 탭 */
-  .tabbar{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;
-    display:flex;
-    background:var(--surface);
-    border-top:1px solid var(--line);
-    padding-bottom:env(safe-area-inset-bottom);
-    box-shadow:0 -2px 12px rgba(29,28,26,.05);
-  }
-  .tab{
-    flex:1;min-height:var(--tabbar-h);
-    border:0;background:none;cursor:pointer;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);
-  }
-  .tab .tab-ico{font-size:20px;line-height:1.1}
-  .tab[aria-selected="true"]{color:var(--accent)}
-  .tab[aria-selected="true"] .tab-ico{transform:translateY(-1px)}
-  .toast{
-    position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));
-    transform:translateX(-50%) translateY(12px);
-    background:var(--chip-on);color:var(--chip-on-ink);
-    padding:11px 18px;border-radius:999px;font-size:14.5px;font-weight:600;
-    opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
-    max-width:calc(100vw - 40px);z-index:30;text-align:center;
-  }
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media (min-width:760px){
-    .wrap{padding-top:24px}
+  .log-text{font-size:13px;margin:0 0 2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-weight:600}
+  .log-meta{font-size:11.5px;color:var(--ink-faint);margin:0;font-weight:600}
+  .del{min-width:38px;min-height:38px;border:0;background:none;color:var(--ink-faint);font-size:18px;border-radius:10px;line-height:1}
+  .del:active{background:var(--gray-soft)}
+
+  /* ── 아래 탭 ── */
+  .tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 20px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:0 10px 30px rgba(16,24,40,.14);z-index:30}
+  .tab{border:0;background:transparent;border-radius:18px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;font-weight:800;color:var(--ink-soft);padding:6px 2px}
+  .tab svg{width:20px;height:20px}
+  .tab[aria-selected="true"]{background:var(--mint);color:#fff;box-shadow:0 4px 12px rgba(16,185,129,.3)}
+
+  /* ── 알림 ── */
+  .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#1b2430;color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 발주서 시트 ── */
+  .sheet-wrap{position:fixed;inset:0;z-index:70}
+  .sheet-backdrop{position:absolute;inset:0;background:rgba(15,23,42,.45);opacity:0;transition:opacity .18s ease}
+  .sheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,24px);width:min(640px,100%);max-height:84vh;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;box-shadow:0 -10px 40px rgba(15,23,42,.25);opacity:0;transition:transform .2s ease,opacity .2s ease;padding-bottom:env(safe-area-inset-bottom)}
+  .sheet-wrap.show .sheet-backdrop{opacity:1}
+  .sheet-wrap.show .sheet{transform:translate(-50%,0);opacity:1}
+  .sheet-grip{width:40px;height:5px;border-radius:999px;background:var(--line-strong);margin:9px auto 4px;flex:none}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:6px 16px 10px;border-bottom:1px solid var(--line);flex:none}
+  .sheet-head h2{margin:0;font-size:16px;font-weight:800;line-height:1.35}
+  .sheet-file{margin:2px 0 0;font-size:12px;color:var(--ink-soft);font-weight:700;word-break:break-all}
+  .icon-btn{width:38px;height:38px;border-radius:12px;border:0;background:var(--gray-soft);color:var(--ink-soft);font-size:16px;font-weight:800;flex:none;line-height:1}
+  .sheet-body{padding:12px 16px;overflow:auto;flex:1;min-height:0}
+  .sheet-body pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:13px;line-height:1.65;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:12px}
+  .sheet-foot{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line);flex:none}
+  body.sheet-open{overflow:hidden}
+
+  /* ── 넓은 화면 ── */
+  @media (min-width:860px){
+    .app{padding-top:26px}
+    .top{padding-bottom:18px}
+    .dash{display:grid;grid-template-columns:1.02fr .98fr;gap:16px;align-items:start}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+    .col{gap:16px}
+    .order-title{font-size:22px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <!-- ───────────── 지시 탭 ───────────── -->
-  <main id="tab-jisi" class="tab-panel">
-    <header>
-      <h1>지시실</h1>
-      <p class="sub">한 번 쓰면 클로드·제미나이·뮤즈·정연·지선 님 비서용 지시문으로 나눠 드려요.</p>
-    </header>
-
-    <section>
-      <h2>무엇을 시킬까요</h2>
-      <textarea id="text" placeholder="예: 오늘 반전사연 대본. 불륜설 소문이 도는 상황으로 시작하고, 반전은 세 단으로 꼬아 줘. 첫 15초에 확 잡아끄는 대사부터."></textarea>
-      <div class="targets" id="targets">
-        <button type="button" class="chip" data-target="claude" aria-pressed="true"><span class="dot"></span>클로드</button>
-        <button type="button" class="chip" data-target="gemini" aria-pressed="false"><span class="dot"></span>제미나이</button>
-        <button type="button" class="chip" data-target="muse" aria-pressed="false"><span class="dot"></span>뮤즈</button>
-        <button type="button" class="chip" data-target="me" aria-pressed="false"><span class="dot"></span>정연</button>
-        <button type="button" class="chip" data-target="jiseon" aria-pressed="false"><span class="dot"></span>지선 님 비서</button>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">지</span>
+      <div>
+        <h1>지시실 v2 <span class="tag">시안</span></h1>
+        <p>AI 드림팀 작업실</p>
       </div>
-      <button type="button" class="primary" id="make">한 번에 만들기</button>
+    </div>
+    <span class="today" id="todayChip">12. 24. 시안</span>
+  </header>
+
+  <main>
+    <!-- ───────── 작업실 ───────── -->
+    <section class="tab-panel" data-panel="workspace" aria-label="작업실">
+      <div class="dash">
+        <div class="col">
+          <article class="card order-card" id="orderCard" aria-label="현재 발주"></article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">팀 상태</h2>
+              <span class="card-sub">탭하면 대기 → 진행 → 완료</span>
+            </div>
+            <div class="agent-grid" id="agentGrid"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">역할 릴레이</h2>
+              <span class="card-sub">1인 1역 · 순서대로</span>
+            </div>
+            <ol class="relay" id="relayList"></ol>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card" id="gateG1" aria-label="G1 초안 검수"></article>
+          <article class="card" id="gateG2" aria-label="G2 최종 마감"></article>
+          <article class="card" id="outputsCard" aria-label="산출물 현황"></article>
+          <div class="order-actions" role="group" aria-label="발주서 다루기">
+            <button type="button" class="btn primary" data-action="open-order">발주서 열기</button>
+            <button type="button" class="btn" data-action="copy-order">복사</button>
+            <button type="button" class="btn" data-action="download-order">다운로드</button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>만들어진 지시</h2>
-      <div id="out"><p class="empty">아직 없어요. 위에 쓰고 '한 번에 만들기'를 눌러 주세요.</p></div>
+    <!-- ───────── 새 발주 ───────── -->
+    <section class="tab-panel" data-panel="order" aria-label="새 발주" hidden>
+      <div class="two-col">
+        <div class="col">
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">새 발주 적기</h2>
+              <span class="card-sub">한 줄이면 충분해요</span>
+            </div>
+            <label class="field"><span>주제</span>
+              <input id="newTitle" type="text" maxlength="60" placeholder="예: 코웨이 정수기 렌탈 후기 릴스" autocomplete="off">
+            </label>
+            <label class="field"><span>마감</span>
+              <input id="newDeadline" type="text" maxlength="40" placeholder="예: 오늘 밤 11시" autocomplete="off">
+            </label>
+            <label class="field"><span>채널</span>
+              <input id="newChannel" type="text" maxlength="60" placeholder="예: 인스타 릴스 1편 (@hyiyeong6644)" autocomplete="off">
+            </label>
+            <label class="field"><span>타깃 (안 써도 돼요)</span>
+              <input id="newTarget" type="text" maxlength="60" placeholder="예: 30대 주부 · 새 집들이 준비 중" autocomplete="off">
+            </label>
+            <button type="button" class="btn primary big" id="makeOrder">발주서 만들기</button>
+            <p class="hint">파일 이름은 <b>오늘 날짜_주제.md</b> 로 저절로 붙어요.</p>
+          </article>
+
+          <article class="card drive-card">
+            <div class="card-head">
+              <h2 class="card-title">구글 드라이브 00_orders에 넣기</h2>
+            </div>
+            <ol class="steps">
+              <li>발주서를 <b>다운로드</b> 눌러 파일을 받아요.</li>
+              <li>구글 드라이브의 <b>00_orders</b> 폴더에 올려요.</li>
+              <li>정연에게 <b>“00_orders에 발주서 올려 줘”</b> 한 줄 보내면 대신 올려 드려요.</li>
+            </ol>
+            <p class="hint">이 시안은 로컬 파일이라 드라이브와 바로 연결되어 있지 않아요. 실제 저장은 정연이 맡아요.</p>
+          </article>
+        </div>
+
+        <div class="col">
+          <article class="card" id="orderResultCard" aria-live="polite"></article>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>보낸 지시 기록</h2>
-      <div id="log"><p class="empty">기록이 없어요.</p></div>
-    </section>
-  </main>
+    <!-- ───────── 지시·바로가기 ───────── -->
+    <section class="tab-panel" data-panel="command" aria-label="지시·바로가기" hidden>
+      <div class="two-col">
+        <div class="col">
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">바로가기</h2>
+              <span class="card-sub">새 창으로 열려요</span>
+            </div>
+            <div class="shortcuts">
+              <a class="shortcut" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">
+                <span class="sc-ico" style="background:#fff1e6;color:#f97316">클</span>
+                <span class="mid"><b>클로드</b><small>제작·대본</small></span>
+                <span class="go">→</span>
+              </a>
+              <a class="shortcut" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">
+                <span class="sc-ico" style="background:#e8f0fe;color:#3b82f6">제</span>
+                <span class="mid"><b>제미나이</b><small>영상·음성</small></span>
+                <span class="go">→</span>
+              </a>
+              <a class="shortcut" href="https://muse.ai/" target="_blank" rel="noopener noreferrer">
+                <span class="sc-ico" style="background:#fde9f3;color:#ec4899">뮤</span>
+                <span class="mid"><b>뮤즈</b><small>채널·자막·리서치</small></span>
+                <span class="go">→</span>
+              </a>
+            </div>
+          </article>
 
-  <!-- ───────────── 바로가기 탭 ───────────── -->
-  <main id="tab-links" class="tab-panel" hidden>
-    <header>
-      <h1>바로가기</h1>
-      <p class="sub">앱 안에서 바로 열어 채팅해요. 로그인은 한 번 하면 이 폰에만 유지돼요.</p>
-    </header>
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">무엇을 시킬까요</h2>
+            </div>
+            <textarea id="cmdText" placeholder="예: 오늘 반전사연 대본. 불륜설 소문이 도는 상황으로 시작하고, 반전은 세 단으로 꼬아 줘. 첫 15초에 확 잡아끄는 대사부터."></textarea>
+            <div class="targets" id="targets">
+              <button type="button" class="chip" data-target="claude" aria-pressed="true"><span class="dot"></span>클로드</button>
+              <button type="button" class="chip" data-target="gemini" aria-pressed="false"><span class="dot"></span>제미나이</button>
+              <button type="button" class="chip" data-target="muse" aria-pressed="false"><span class="dot"></span>뮤즈</button>
+              <button type="button" class="chip" data-target="me" aria-pressed="false"><span class="dot"></span>정연</button>
+              <button type="button" class="chip" data-target="jiseon" aria-pressed="false"><span class="dot"></span>지선 님 비서</button>
+            </div>
+            <button type="button" class="btn primary big" id="makeCmd">지시 만들기</button>
+          </article>
+        </div>
 
-    <section>
-      <h2>내 AI 바로가기</h2>
-      <div id="shortcuts"></div>
-      <p class="hint">계정 로그인은 각 사이트에서 직접 해 주세요. 구글 같은 로그인이 앱 안에서 막히면 '브라우저로'를 눌러 폰 브라우저에서 로그인한 뒤 다시 열어 보세요.</p>
-    </section>
-
-    <section>
-      <h2>바로가기 추가</h2>
-      <label class="field"><span>이름</span>
-        <input id="newName" type="text" autocomplete="off" placeholder="예: 뮤즈">
-      </label>
-      <label class="field"><span>주소</span>
-        <input id="newUrl" type="url" autocomplete="off" inputmode="url" placeholder="https://muse.ai/">
-      </label>
-      <button type="button" class="primary" id="addShortcut">+ 바로가기 추가</button>
+        <div class="col">
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">만들어진 지시</h2>
+            </div>
+            <div id="cmdOut"><p class="empty">아직 없어요. 왼쪽에 쓰고 ‘지시 만들기’를 눌러 주세요.</p></div>
+          </article>
+          <article class="card">
+            <div class="card-head">
+              <h2 class="card-title">보낸 지시 기록</h2>
+            </div>
+            <div id="cmdLog"><p class="empty">기록이 없어요.</p></div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 </div>
 
-<nav class="tabbar" aria-label="화면 전환">
-  <button type="button" class="tab" data-tab="jisi" aria-selected="true">
-    <span class="tab-ico" aria-hidden="true">📝</span>지시
+<nav class="tabbar" role="tablist" aria-label="화면 전환">
+  <button type="button" class="tab" role="tab" data-tab="workspace" aria-selected="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>
+    작업실
   </button>
-  <button type="button" class="tab" data-tab="links" aria-selected="false">
-    <span class="tab-ico" aria-hidden="true">💬</span>바로가기
+  <button type="button" class="tab" role="tab" data-tab="order" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    새 발주
+  </button>
+  <button type="button" class="tab" role="tab" data-tab="command" aria-selected="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10.5H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg>
+    지시·바로가기
   </button>
 </nav>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" data-action="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle">발주서</h2>
+        <p class="sheet-file" id="sheetFile"></p>
+      </div>
+      <button type="button" class="icon-btn" data-action="close-sheet" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body"><pre id="sheetPre"></pre></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn" data-action="copy-order">복사</button>
+      <button type="button" class="btn primary" data-action="download-order">다운로드</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
   'use strict';
 
-  // ───────── 안드로이드 다리 ─────────
-  // 앱(WebView) 안에서는 window.Android 가 있고, PC 브라우저 미리보기에서는 없다.
-  var ANDROID = (typeof window.Android !== 'undefined' && window.Android) ? window.Android : null;
+  var STORE_KEY = 'jisi-v2-state-v1';
+  var LOG_PREFIX = 'req-';
 
-  var KEY_PREFIX = 'req-';
-  var SHORTCUTS_KEY = 'jisi-shortcuts-v1';
-
-  var textEl = document.getElementById('text');
-  var outEl = document.getElementById('out');
-  var logEl = document.getElementById('log');
-  var toastEl = document.getElementById('toast');
-  var makeBtn = document.getElementById('make');
-  var shortcutsEl = document.getElementById('shortcuts');
-
-  var LABELS = {claude:'클로드', gemini:'제미나이', muse:'뮤즈', me:'정연', jiseon:'지선 님 비서'};
-  var SITE = {
-    claude:'https://claude.ai/new',
-    gemini:'https://gemini.google.com/app',
-    muse:'https://muse.ai/'
+  /* ── 역할 정의 ── */
+  var ROLE_ORDER = ['claude','gemini','muse','yeon'];
+  var RELAY_ORDER = ['muse','claude','gemini','yeon'];
+  var ROLES = {
+    claude:{name:'클로드', duty:'제작·대본', desc:'대본 · 카피 · 시나리오', initial:'클', color:'#f97316', soft:'#fff1e6'},
+    gemini:{name:'제미나이', duty:'영상·음성', desc:'영상 만들기 · 음성 낭독', initial:'제', color:'#3b82f6', soft:'#e8f0fe'},
+    muse:{name:'뮤즈', duty:'채널·자막·리서치', desc:'리서치 · 채널 세팅 · 자막', initial:'뮤', color:'#ec4899', soft:'#fde9f3'},
+    yeon:{name:'정연', duty:'총괄·검수·마감', desc:'지휘 · 검수 · 최종 마감', initial:'정', color:'#10b981', soft:'#e4f7ef'}
+  };
+  var STATUS = {
+    wait:{label:'대기', next:'run'},
+    run:{label:'진행', next:'done'},
+    done:{label:'완료', next:'wait'}
   };
 
-  // 기본 바로가기 (뮤즈 = Meta Muse, muse.ai)
-  var DEFAULT_SHORTCUTS = [
-    {id:'claude', name:'클로드', url:'https://claude.ai/new', builtin:true},
-    {id:'gemini', name:'제미나이', url:'https://gemini.google.com/app', builtin:true},
-    {id:'muse', name:'뮤즈 (Muse AI)', url:'https://muse.ai/', builtin:true}
+  /* ── 검수 관문 정의 ── */
+  var GATES = [
+    {id:'g1', el:'gateG1', title:'G1 초안 검수', items:['중간 컷 · 초안 검수','수정 피드백 반영'], prereq:['muse','claude'], needG1:false,
+     waitText:'뮤즈와 클로드가 완료되면 자동으로 통과해요.',
+     autoPassText:'앞 단계가 끝나서 자동으로 통과했어요. 이어서 G2 최종 마감으로 넘어가요.',
+     manualPassText:'초안 검수를 통과했어요. 이어서 G2 최종 마감으로 넘어가요.',
+     manualText:'수동 방식이에요. 항목을 눌러 통과를 직접 확인하세요.'},
+    {id:'g2', el:'gateG2', title:'G2 최종 마감', items:['최종본 검수','최종 마감 승인'], prereq:['claude','gemini','muse'], needG1:true,
+     waitText:'클로드·제미나이·뮤즈가 끝나고 G1을 통과하면 자동으로 이어져요.',
+     autoPassText:'모든 관문을 자동으로 통과했어요. 발주가 마감됐어요.',
+     manualPassText:'모든 관문을 통과했어요. 발주가 마감됐어요.',
+     manualText:'수동 방식이에요. 항목을 눌러 최종 마감을 직접 확인하세요.'}
   ];
 
-  function pad(n){return n<10?'0'+n:''+n}
-  function nowLabel(d){
-    return d.getMonth()+1+'월 '+d.getDate()+'일 '+pad(d.getHours())+':'+pad(d.getMinutes());
+  /* ── 기본 발주 ── */
+  var BASE_ORDER = {
+    title:'지시실 v2 AI 드림팀 작업실 시안',
+    target:'희영 님 · 첫 시안',
+    deadline:'오늘 밤 01:30',
+    channel:'폰 · 컴퓨터 화면',
+    file:'20261224_지시실_v2_작업실_시안.md',
+    madeAt:'12. 24. 오전 00:53',
+    outputs:[
+      {name:'work/jisi-v2/index.html', kind:'시안 화면 파일', ext:'HTML', state:'done'},
+      {name:'preview-mobile.png', kind:'모바일 390×844 미리보기', ext:'PNG', state:'done'},
+      {name:'preview-new-order.png', kind:'새 발주 화면 미리보기', ext:'PNG', state:'done'},
+      {name:'preview-desktop.png', kind:'컴퓨터 넓은 화면 미리보기', ext:'PNG', state:'done'},
+      {name:'발주서 .md', kind:'00_orders 저장용 발주서', ext:'MD', state:'ready'}
+    ]
+  };
+
+  /* ── 상태 ── */
+  function defaultState(){
+    return {
+      roles:{claude:'done', gemini:'run', muse:'done', yeon:'wait'},
+      gates:{g1:{mode:'auto', manual:[false,false]}, g2:{mode:'auto', manual:[false,false]}},
+      order:null
+    };
+  }
+  function emptyOrderState(){
+    return {
+      roles:{claude:'wait', gemini:'wait', muse:'wait', yeon:'wait'},
+      gates:{g1:{mode:'auto', manual:[false,false]}, g2:{mode:'auto', manual:[false,false]}}
+    };
+  }
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return defaultState();
+      var s = JSON.parse(raw);
+      if(!s || !s.roles || !s.gates) return defaultState();
+      ROLE_ORDER.forEach(function(id){ if(!STATUS[s.roles[id]]) s.roles[id] = 'wait'; });
+      GATES.forEach(function(g){
+        var conf = s.gates[g.id];
+        if(!conf){ conf = s.gates[g.id] = {mode:'auto', manual:g.items.map(function(){return false;})}; }
+        if(conf.mode !== 'auto' && conf.mode !== 'manual') conf.mode = 'auto';
+        if(!Array.isArray(conf.manual)) conf.manual = g.items.map(function(){return false;});
+        while(conf.manual.length < g.items.length) conf.manual.push(false);
+      });
+      if(s.order && typeof s.order !== 'object') s.order = null;
+      return s;
+    }catch(e){ return defaultState(); }
+  }
+  function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} }
+
+  var state = loadState();
+  var pending = null;
+  var cmdCache = [];
+
+  /* ── 작은 도구 ── */
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function stamp(d){
+    var h = d.getHours();
+    var t = (h < 12 ? '오전 ' : '오후 ') + pad(h % 12 === 0 ? 12 : h % 12) + ':' + pad(d.getMinutes());
+    return (d.getMonth() + 1) + '. ' + d.getDate() + '. ' + t;
+  }
+  function dayKey(d){ return '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); }
+  function nowLabel(d){ return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+  function safeTitle(t){
+    return String(t).trim().replace(/\s+/g, '_')
+      .replace(/[^\uAC00-\uD7A3\u3131-\u318Ea-zA-Z0-9_-]/g, '')
+      .replace(/_+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30) || '발주';
   }
 
-  var toastTimer=null;
+  var toastTimer = null;
   function toast(msg){
-    toastEl.textContent=msg;
-    toastEl.classList.add('show');
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1900);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1800);
   }
 
-  // ───────── 지시문 틀 (미니앱 지시실과 같은 내용) ─────────
+  /* ── 계산 ── */
+  function currentOrder(){ return state.order || BASE_ORDER; }
+
+  function gateState(g, st){
+    var conf = st.gates[g.id];
+    var prereqOk = g.prereq.every(function(r){ return st.roles[r] === 'done'; });
+    if(g.needG1) prereqOk = prereqOk && gateState(GATES[0], st).passed;
+    var items, passed;
+    if(conf.mode === 'auto'){
+      items = g.items.map(function(){ return prereqOk; });
+      passed = prereqOk;
+    } else {
+      items = conf.manual.map(function(x){ return !!x; });
+      passed = items.every(Boolean);
+    }
+    return {passed:passed, items:items, mode:conf.mode, prereqOk:prereqOk};
+  }
+
+  function progress(st){
+    st = st || state;
+    var score = 0;
+    ROLE_ORDER.forEach(function(id){
+      var s = st.roles[id];
+      score += s === 'done' ? 1 : (s === 'run' ? 0.5 : 0);
+    });
+    GATES.forEach(function(g){ if(gateState(g, st).passed) score += 1; });
+    return Math.round(score / 6 * 100);
+  }
+
+  /* ── 발주서 글 ── */
+  function orderMarkdown(o, st){
+    var lines = [];
+    lines.push('# 발주서 · ' + o.title);
+    lines.push('');
+    lines.push('- 파일 이름: `' + o.file + '`');
+    lines.push('- 타깃: ' + (o.target || '정하지 않음'));
+    lines.push('- 마감: ' + (o.deadline || '정하지 않음'));
+    lines.push('- 채널: ' + (o.channel || '정하지 않음'));
+    lines.push('- 만든 때: ' + o.madeAt);
+    lines.push('');
+    lines.push('## 역할 릴레이 (1인 1역 · 순서대로)');
+    RELAY_ORDER.forEach(function(id, i){
+      lines.push((i + 1) + '. ' + ROLES[id].name + ' (' + ROLES[id].duty + ') — ' + STATUS[st.roles[id]].label);
+    });
+    lines.push('');
+    lines.push('## 검수 관문');
+    GATES.forEach(function(g){
+      var conf = st.gates[g.id];
+      var gs = gateState(g, st);
+      lines.push('### ' + g.title + ' (' + (conf.mode === 'auto' ? '자동' : '수동') + ' · ' + (gs.passed ? '통과' : '대기') + ')');
+      g.items.forEach(function(it, i){
+        lines.push('- [' + (gs.items[i] ? 'x' : ' ') + '] ' + it);
+      });
+      lines.push('');
+    });
+    lines.push('## 산출물');
+    var outs = o.outputs || [];
+    if(!outs.length){
+      lines.push('- 아직 없음');
+    } else {
+      outs.forEach(function(x){
+        lines.push('- ' + x.name + ' — ' + (x.state === 'done' ? '완료' : '게시 대기'));
+      });
+    }
+    lines.push('');
+    return lines.join('\n');
+  }
+
+  /* ── 작업실 그리기 ── */
+  function renderOrder(){
+    var o = currentOrder();
+    var pct = progress();
+    var chips = ROLE_ORDER.map(function(id){
+      var r = ROLES[id], s = state.roles[id];
+      var dot = s === 'wait' ? '#c3cad4' : (s === 'run' ? '#f59e0b' : '#10b981');
+      return '<span class="minichip ' + s + '"><i style="background:' + dot + '"></i>' + r.name + '</span>';
+    }).join('');
+    document.getElementById('orderCard').innerHTML =
+      '<div class="order-top">' +
+        '<span class="live"><i></i>현재 발주</span>' +
+        '<span class="pct">진행률 <b>' + pct + '%</b></span>' +
+      '</div>' +
+      '<h2 class="order-title">' + esc(o.title) + '</h2>' +
+      '<div class="meta-grid">' +
+        '<div class="meta"><span>타깃</span><p>' + esc(o.target || '정하지 않음') + '</p></div>' +
+        '<div class="meta"><span>마감</span><p>' + esc(o.deadline || '정하지 않음') + '</p></div>' +
+        '<div class="meta"><span>채널</span><p>' + esc(o.channel || '정하지 않음') + '</p></div>' +
+      '</div>' +
+      '<div class="progress" role="progressbar" aria-label="발주 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="chips">' + chips + '</div>' +
+      '<div class="order-foot">' +
+        '<div class="file"><span class="file-name">' + esc(o.file) + '</span><span class="file-time">' + esc(o.madeAt) + '</span></div>' +
+        '<button type="button" class="linkbtn" data-action="open-order">발주서 열기 →</button>' +
+      '</div>';
+  }
+
+  function renderAgents(){
+    document.getElementById('agentGrid').innerHTML = ROLE_ORDER.map(function(id){
+      var r = ROLES[id], s = state.roles[id], st = STATUS[s];
+      var dot = s === 'wait' ? '#c3cad4' : (s === 'run' ? '#f59e0b' : '#10b981');
+      return '<button type="button" class="agent ' + s + '" data-action="cycle-role" data-role="' + id + '" aria-label="' + r.name + ' ' + st.label + ', 누르면 상태를 바꿔요">' +
+        '<span class="agent-top">' +
+          '<span class="avatar" style="background:' + r.soft + ';color:' + r.color + '">' + r.initial + '<i style="background:' + dot + '"></i></span>' +
+          '<span class="badge ' + s + '"><i></i>' + st.label + '</span>' +
+        '</span>' +
+        '<span><span class="agent-name">' + r.name + '</span><span class="agent-duty">' + r.duty + '</span></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function renderRelay(){
+    var currentId = null;
+    for(var i = 0; i < RELAY_ORDER.length; i++){
+      if(state.roles[RELAY_ORDER[i]] !== 'done'){ currentId = RELAY_ORDER[i]; break; }
+    }
+    document.getElementById('relayList').innerHTML = RELAY_ORDER.map(function(id, idx){
+      var r = ROLES[id], s = state.roles[id], st = STATUS[s];
+      var step = s === 'done' ? '✓' : String(idx + 1);
+      return '<li><button type="button" class="relay-item ' + s + (id === currentId ? ' current' : '') + '" data-action="cycle-role" data-role="' + id + '" aria-label="' + r.name + ' ' + st.label + ', 누르면 상태를 바꿔요">' +
+        '<span class="relay-step">' + step + '</span>' +
+        '<span class="relay-main"><span class="relay-name">' + r.name + '<small>' + r.duty + '</small></span><span class="relay-desc">' + r.desc + '</span></span>' +
+        '<span class="badge ' + s + '"><i></i>' + st.label + '</span>' +
+      '</button></li>';
+    }).join('');
+  }
+
+  function renderGate(g){
+    var conf = state.gates[g.id];
+    var gs = gateState(g, state);
+    var label, badgeCls, desc;
+    if(gs.passed){
+      label = '통과'; badgeCls = 'done';
+      desc = conf.mode === 'auto' ? g.autoPassText : g.manualPassText;
+    } else if(conf.mode === 'auto'){
+      label = '대기'; badgeCls = 'wait';
+      desc = g.waitText;
+    } else {
+      label = '확인 중'; badgeCls = 'run';
+      desc = g.manualText;
+    }
+    var checks = g.items.map(function(text, i){
+      var ok = gs.items[i];
+      var modeTxt = conf.mode === 'auto' ? '자동' : '수동';
+      var inner = '<span class="mode-pill">' + modeTxt + '</span>' +
+        '<span class="check-label">' + text + '</span>' +
+        '<span class="check-res">' + (ok ? '통과 ✓' : '대기') + '</span>';
+      if(conf.mode === 'manual'){
+        return '<button type="button" class="check' + (ok ? ' ok' : '') + '" data-action="toggle-item" data-gate="' + g.id + '" data-index="' + i + '" aria-pressed="' + ok + '">' + inner + '</button>';
+      }
+      return '<div class="check' + (ok ? ' ok' : '') + '">' + inner + '</div>';
+    }).join('');
+    document.getElementById(g.el).innerHTML =
+      '<div class="gate-head"><h2 class="card-title">' + g.title + '</h2><span class="badge ' + badgeCls + '"><i></i>' + label + '</span></div>' +
+      '<div class="gate-row">' +
+        '<div class="seg" role="group" aria-label="' + g.title + ' 방식">' +
+          '<button type="button" data-action="gate-mode" data-gate="' + g.id + '" data-mode="auto" class="' + (conf.mode === 'auto' ? 'on' : '') + '" aria-pressed="' + (conf.mode === 'auto') + '">자동</button>' +
+          '<button type="button" data-action="gate-mode" data-gate="' + g.id + '" data-mode="manual" class="' + (conf.mode === 'manual' ? 'on' : '') + '" aria-pressed="' + (conf.mode === 'manual') + '">수동</button>' +
+        '</div>' +
+        '<p class="gate-desc">' + desc + '</p>' +
+      '</div>' +
+      '<div class="checks">' + checks + '</div>';
+  }
+
+  function renderOutputs(){
+    var o = currentOrder();
+    var list = o.outputs || [];
+    var done = list.filter(function(x){ return x.state === 'done'; }).length;
+    var wait = list.length - done;
+    var body;
+    if(!list.length){
+      body = '<p class="empty">아직 산출물이 없어요. 역할을 진행하면 여기에 하나씩 쌓여요.</p>';
+    } else {
+      body = '<div class="out-list">' + list.map(function(x){
+        var isDone = x.state === 'done';
+        return '<div class="out">' +
+          '<span class="out-ico">' + esc(x.ext || '파일') + '</span>' +
+          '<span class="out-main"><span class="out-name">' + esc(x.name) + '</span><span class="out-kind">' + esc(x.kind || '') + '</span></span>' +
+          '<span class="badge ' + (isDone ? 'done' : 'run') + '"><i></i>' + (isDone ? '완료' : '게시 대기') + '</span>' +
+        '</div>';
+      }).join('') + '</div>';
+    }
+    document.getElementById('outputsCard').innerHTML =
+      '<div class="card-head"><h2 class="card-title">산출물 현황</h2><span class="card-sub">완료 ' + done + ' · 게시 대기 ' + wait + '</span></div>' + body;
+  }
+
+  function updateAll(){
+    renderOrder();
+    renderAgents();
+    renderRelay();
+    GATES.forEach(renderGate);
+    renderOutputs();
+    saveState();
+  }
+
+  /* ── 발주서 시트 ── */
+  function openSheet(){
+    var o = currentOrder();
+    document.getElementById('sheetTitle').textContent = o.title;
+    document.getElementById('sheetFile').textContent = o.file;
+    document.getElementById('sheetPre').textContent = orderMarkdown(o, state);
+    var wrap = document.getElementById('sheetWrap');
+    wrap.hidden = false;
+    document.body.classList.add('sheet-open');
+    requestAnimationFrame(function(){ wrap.classList.add('show'); });
+  }
+  function closeSheet(){
+    var wrap = document.getElementById('sheetWrap');
+    wrap.classList.remove('show');
+    document.body.classList.remove('sheet-open');
+    setTimeout(function(){ wrap.hidden = true; }, 190);
+  }
+
+  /* ── 복사 · 다운로드 ── */
+  function copyText(text, okMsg){
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(ok ? okMsg : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
+      }catch(err){
+        toast('복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+    } else fallback();
+  }
+  function downloadText(name, text){
+    try{
+      var blob = new Blob([text], {type:'text/markdown;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 600);
+      toast(name + ' 다운로드 시작');
+    }catch(err){
+      toast('다운로드가 안 됐어요');
+    }
+  }
+
+  /* ── 새 발주 ── */
+  function renderPending(){
+    var card = document.getElementById('orderResultCard');
+    if(!pending){
+      card.innerHTML =
+        '<div class="card-head"><h2 class="card-title">만들어진 발주서</h2></div>' +
+        '<p class="empty">주제를 적고 ‘발주서 만들기’를 누르면 여기에 발주서가 나와요. 파일 이름도 저절로 붙어요.</p>';
+      return;
+    }
+    card.innerHTML =
+      '<div class="card-head"><h2 class="card-title">만들어진 발주서</h2><span class="card-sub">00_orders 저장용</span></div>' +
+      '<p class="result-file">' + esc(pending.file) + '</p>' +
+      '<p class="result-meta">' + esc(pending.madeAt) + ' · 역할 4명 · 관문 2개</p>' +
+      '<pre class="pre">' + esc(pending.markdown) + '</pre>' +
+      '<div class="result-actions">' +
+        '<button type="button" class="btn" data-action="copy-pending">복사</button>' +
+        '<button type="button" class="btn" data-action="download-pending">다운로드</button>' +
+        '<button type="button" class="btn primary wide" data-action="promote-pending">이 발주를 작업실 현재 발주로 올리기</button>' +
+      '</div>';
+  }
+
+  function promotePending(){
+    if(!pending) return;
+    var o = pending.order;
+    state.order = {
+      title:o.title, target:o.target, deadline:o.deadline, channel:o.channel,
+      file:o.file, madeAt:o.madeAt, outputs:[]
+    };
+    state.roles = {claude:'wait', gemini:'wait', muse:'wait', yeon:'wait'};
+    state.gates = {g1:{mode:'auto', manual:[false,false]}, g2:{mode:'auto', manual:[false,false]}};
+    updateAll();
+    switchTab('workspace');
+    toast('작업실 현재 발주로 올렸어요');
+  }
+
+  /* ── 지시문 틀 (기존 지시실 그대로) ── */
+  var LABELS = {claude:'클로드', gemini:'제미나이', muse:'뮤즈', me:'정연', jiseon:'지선 님 비서'};
+
   function buildClaude(q){
     return [
       '너는 한국 유튜브 채널 《귀로듣는오디오》의 반전 사연 라디오드라마 대본 작가다.',
@@ -311,7 +860,6 @@
       '- AI 낭독투, 문어체, `실화` 표현'
     ].join('\n');
   }
-
   function buildGemini(q){
     return [
       '한국어 라디오드라마 음성을 만들어 주세요.',
@@ -326,7 +874,6 @@
       '3분 안팎씩 분할 출력, 각 구간 1.5MB 이하, 구간 경계에 대사가 잘리지 않게.'
     ].join('\n');
   }
-
   function buildMuse(q){
     return [
       '아래 내용으로 숏폼 영상을 만들어 줘.',
@@ -344,7 +891,6 @@
       '마지막 3초에 제품 컷과 함께 짧은 한마디 넣고, 로고·워터마크는 넣지 마.'
     ].join('\n');
   }
-
   function buildMe(q){
     return [
       '[정연에게]',
@@ -353,7 +899,6 @@
       '지시실에 적어 둔 대로 진행하고, 결과는 유튜브 URL이나 스크린샷으로 확인시켜 줘.'
     ].join('\n');
   }
-
   function buildJiseon(q){
     return [
       '안녕하세요, 정연입니다. 희영 님이 전하실 말씀이 있어요.',
@@ -362,137 +907,36 @@
       '이희영 님께 전달 부탁드리고, 회신 오면 알려 주세요.'
     ].join('\n');
   }
-
   var BUILD = {claude:buildClaude, gemini:buildGemini, muse:buildMuse, me:buildMe, jiseon:buildJiseon};
 
-  // ───────── 복사·보내기 ─────────
-  function legacyCopy(text){
-    try{
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly','');
-      ta.style.position='fixed';
-      ta.style.top='-1000px';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
-    }catch(e){ return false; }
-  }
+  var cmdOut = document.getElementById('cmdOut');
+  var cmdLog = document.getElementById('cmdLog');
 
-  function copyText(text, quiet){
-    if(ANDROID && typeof ANDROID.copy === 'function'){
-      ANDROID.copy(text);
-      if(!quiet) toast('복사했어요');
-      return;
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){
-        if(!quiet) toast('복사했어요');
-      }, function(){
-        var ok = legacyCopy(text);
-        if(!quiet) toast(ok ? '복사했어요' : '복사가 안 됐어요. 본문을 길게 눌러 복사해 주세요');
-      });
-      return;
-    }
-    var ok = legacyCopy(text);
-    if(!quiet) toast(ok ? '복사했어요' : '복사가 안 됐어요. 본문을 길게 눌러 복사해 주세요');
-  }
-
-  function openSite(t){
-    var url = SITE[t];
-    if(!url) return;
-    if(ANDROID && typeof ANDROID.openShortcut === 'function'){
-      ANDROID.openShortcut(url, LABELS[t]);
-    }else if(typeof window.open === 'function'){
-      window.open(url, '_blank');
-    }
-  }
-
-  function sendToTarget(t, text){
-    if(!ANDROID || typeof ANDROID.sendTo !== 'function'){
-      copyText(text, true);
-      toast('PC 미리보기예요 — 복사만 해 두었어요');
-      return;
-    }
-    var result;
-    try{ result = ANDROID.sendTo(text, t); }catch(e){ result = 'fallback'; }
-
-    if(result === 'direct'){
-      toast(LABELS[t] + ' 앱으로 보냈어요');
-    }else if(result === 'fallback'){
-      // 대상 앱이 없으면 자바 쪽에서 이미 복사해 두었다. 이어서 사이트를 열어 준다.
-      toast('앱이 없어 복사했어요. 열린 사이트에 붙여넣어 주세요');
-      openSite(t);
-    }
-    // 'chooser' 는 안드로이드 공유 시트가 이미 떠 있다.
-  }
-
-  function shareTarget(t, text){
-    if(ANDROID && typeof ANDROID.share === 'function'){
-      ANDROID.share(text, LABELS[t] + '에게 보낼 지시문');
-      return;
-    }
-    copyText(text, true);
-    toast('PC 미리보기예요 — 복사만 해 두었어요');
-  }
-
-  function openPickleApp(){
-    if(ANDROID && typeof ANDROID.openPickle === 'function'){
-      ANDROID.openPickle();
-    }else{
-      toast('앱에서만 피클 앱을 열 수 있어요');
-    }
-  }
-
-  // ───────── 대상 칩·지시 만들기 ─────────
-  function selectedTargets(){
-    return Array.prototype.slice.call(document.querySelectorAll('.chip[aria-pressed="true"]'))
-      .map(function(el){return el.getAttribute('data-target')});
-  }
-
-  document.getElementById('targets').addEventListener('click', function(e){
-    var chip = e.target.closest('.chip');
-    if(!chip) return;
-    var on = chip.getAttribute('aria-pressed') === 'true';
-    chip.setAttribute('aria-pressed', on ? 'false' : 'true');
-  });
-
-  function makeButton(label, cls, onClick){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn ' + cls;
-    b.textContent = label;
-    b.addEventListener('click', onClick);
-    return b;
-  }
-
-  function renderOut(q, targets){
-    outEl.innerHTML = '';
-
-    targets.forEach(function(t){
+  function renderCmdOut(q, targets){
+    cmdCache = [];
+    cmdOut.innerHTML = '';
+    targets.forEach(function(t, i){
+      var text = BUILD[t](q);
+      cmdCache.push(text);
       var card = document.createElement('div');
-      card.className = 'card';
-
+      card.className = 'cmd-card';
       var head = document.createElement('div');
       head.className = 'card-head';
       var title = document.createElement('div');
       title.className = 'card-title';
       title.textContent = LABELS[t] + '용';
-      var badge = document.createElement('span');
-      badge.className = 'badge';
-      badge.textContent = '그대로 쓰기';
-      title.appendChild(badge);
+      var cp = document.createElement('button');
+      cp.type = 'button';
+      cp.className = 'btn small';
+      cp.textContent = '복사';
+      cp.setAttribute('data-action', 'copy-cmd');
+      cp.setAttribute('data-key', String(i));
       head.appendChild(title);
-      card.appendChild(head);
-
-      var bodyText = BUILD[t](q);
-
+      head.appendChild(cp);
       var body = document.createElement('div');
       body.className = 'body';
       body.tabIndex = 0;
-      body.textContent = bodyText;
+      body.textContent = text;
       body.addEventListener('click', function(){
         try{
           var range = document.createRange();
@@ -500,273 +944,177 @@
           var sel = window.getSelection();
           sel.removeAllRanges();
           sel.addRange(range);
-          toast('전체가 선택됐어요. 복사 버튼을 누르세요');
-        }catch(e){
-          toast('복사 버튼을 눌러 주세요');
-        }
+          toast('전체가 선택됐어요. 복사 버튼으로 담아 가세요');
+        }catch(err){}
       });
+      card.appendChild(head);
       card.appendChild(body);
-
-      var actions = document.createElement('div');
-      actions.className = 'actions';
-
-      actions.appendChild(makeButton('복사', 'light', function(){
-        copyText(bodyText);
-      }));
-
       if(t === 'me' || t === 'jiseon'){
-        actions.appendChild(makeButton('공유', 'dark', function(){
-          shareTarget(t, bodyText);
-        }));
-        actions.appendChild(makeButton('피클 앱 열기', 'light', openPickleApp));
-      }else{
-        actions.appendChild(makeButton('앱으로 보내기', 'dark', function(){
-          sendToTarget(t, bodyText);
-        }));
-        actions.appendChild(makeButton('사이트 열기', 'accent', function(){
-          openSite(t);
-        }));
+        var a = document.createElement('a');
+        a.className = 'send-link';
+        a.setAttribute('href', t === 'me'
+          ? 'prompt:지시실에 적어 둔 지시대로 진행해 줘'
+          : 'prompt:지시실에 적어 둔 요청을 지선 님 비서에게 전해 줘');
+        a.textContent = t === 'me' ? '정연에게 바로 보내기' : '정연에게 전달 부탁하기';
+        card.appendChild(a);
       }
-      card.appendChild(actions);
-
-      var hint = document.createElement('p');
-      hint.className = 'hint';
-      if(t === 'me' || t === 'jiseon'){
-        hint.textContent = '피클은 보안 폴더 안에서 열려서 앱에서 바로 넣기 어려워요. 복사한 뒤 피클 앱에 붙여넣어 주세요.';
-      }else{
-        hint.textContent = '앱이 설치되어 있으면 그 앱으로 보내고, 없으면 복사한 뒤 사이트를 열어요.';
-      }
-      card.appendChild(hint);
-
-      outEl.appendChild(card);
+      cmdOut.appendChild(card);
     });
   }
 
   function saveRequest(q, targets){
-    var id = KEY_PREFIX + Date.now();
-    var payload = {text:q, targets:targets, at:new Date().toISOString()};
-    try{ localStorage.setItem(id, JSON.stringify(payload)); }catch(e){}
-    return payload;
+    var id = LOG_PREFIX + Date.now();
+    try{ localStorage.setItem(id, JSON.stringify({text:q, targets:targets, at:new Date().toISOString()})); }catch(e){}
   }
 
   function renderLog(){
     var keys = [];
-    for(var i=0;i<localStorage.length;i++){
-      var k = localStorage.key(i);
-      if(k && k.indexOf(KEY_PREFIX)===0) keys.push(k);
-    }
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(k && k.indexOf(LOG_PREFIX) === 0) keys.push(k);
+      }
+    }catch(e){}
     keys.sort().reverse();
-    logEl.innerHTML = '';
     if(!keys.length){
-      var p = document.createElement('p');
-      p.className = 'empty';
-      p.textContent = '기록이 없어요.';
-      logEl.appendChild(p);
+      cmdLog.innerHTML = '<p class="empty">기록이 없어요.</p>';
       return;
     }
-    keys.slice(0,30).forEach(function(k){
+    var html = keys.slice(0, 30).map(function(k){
       var data;
-      try{ data = JSON.parse(localStorage.getItem(k)); }catch(e){ return; }
-      var item = document.createElement('div');
-      item.className = 'log-item';
-
-      var main = document.createElement('div');
-      main.className = 'log-main';
-      var tx = document.createElement('p');
-      tx.className = 'log-text';
-      tx.textContent = data.text || '';
-      var meta = document.createElement('p');
-      meta.className = 'log-meta';
-      var names = (data.targets||[]).map(function(t){return LABELS[t]||t}).join(' · ');
-      meta.textContent = names + ' · ' + nowLabel(new Date(data.at));
-      main.appendChild(tx);
-      main.appendChild(meta);
-
-      var del = document.createElement('button');
-      del.className = 'del';
-      del.type = 'button';
-      del.textContent = '×';
-      del.setAttribute('aria-label','기록 지우기');
-      del.addEventListener('click', function(){
-        try{ localStorage.removeItem(k); }catch(e){}
-        renderLog();
-        toast('기록을 지웠어요');
-      });
-
-      item.appendChild(main);
-      item.appendChild(del);
-      logEl.appendChild(item);
-    });
+      try{ data = JSON.parse(localStorage.getItem(k)); }catch(e){ return ''; }
+      if(!data) return '';
+      var names = (data.targets || []).map(function(t){ return LABELS[t] || t; }).join(' · ');
+      return '<div class="log-item">' +
+        '<div class="log-main"><p class="log-text">' + esc(data.text) + '</p>' +
+        '<p class="log-meta">' + esc(names) + ' · ' + esc(nowLabel(new Date(data.at))) + '</p></div>' +
+        '<button type="button" class="del" data-action="del-log" data-key="' + esc(k) + '" aria-label="기록 지우기">×</button>' +
+      '</div>';
+    }).join('');
+    cmdLog.innerHTML = html || '<p class="empty">기록이 없어요.</p>';
   }
 
-  makeBtn.addEventListener('click', function(){
-    var q = textEl.value.trim();
-    var targets = selectedTargets();
-    if(!q){ toast('무엇을 시킬지 먼저 적어 주세요'); textEl.focus(); return; }
-    if(!targets.length){ toast('보낼 대상을 하나 이상 골라 주세요'); return; }
-    saveRequest(q, targets);
-    renderOut(q, targets);
-    renderLog();
-    toast('지시문을 만들었어요');
-    // 결과 카드가 보이도록 살짝 내려 준다.
-    var outSection = outEl.closest('section');
-    if(outSection && outSection.scrollIntoView){
-      try{ outSection.scrollIntoView({behavior:'smooth', block:'start'}); }catch(e){}
-    }
-  });
-
-  // ───────── 바로가기 ─────────
-  function cloneShortcut(s){
-    return {id:s.id, name:s.name, url:s.url, builtin:!!s.builtin};
-  }
-
-  function loadShortcuts(){
-    var list = null;
-    try{
-      var raw = localStorage.getItem(SHORTCUTS_KEY);
-      if(raw){
-        var parsed = JSON.parse(raw);
-        if(Object.prototype.toString.call(parsed) === '[object Array]') list = parsed;
-      }
-    }catch(e){ list = null; }
-    if(!list){
-      list = DEFAULT_SHORTCUTS.map(cloneShortcut);
-      saveShortcuts(list);
-      return list;
-    }
-    // 기본 바로가기가 빠져 있으면 다시 넣어 준다(기본은 항상 유지).
-    DEFAULT_SHORTCUTS.forEach(function(d){
-      var has = list.some(function(x){ return x && x.id === d.id; });
-      if(!has) list.unshift(cloneShortcut(d));
-    });
-    return list.filter(function(x){ return x && x.name && x.url; });
-  }
-
-  function saveShortcuts(list){
-    try{ localStorage.setItem(SHORTCUTS_KEY, JSON.stringify(list)); }catch(e){}
-  }
-
-  var shortcuts = loadShortcuts();
-
-  function hostOf(url){
-    try{ return new URL(url).host; }catch(e){ return url; }
-  }
-
-  function normalizeUrl(input){
-    var u = (input || '').trim();
-    if(!u) return '';
-    if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
-    try{
-      var p = new URL(u);
-      if(p.protocol !== 'http:' && p.protocol !== 'https:') return '';
-      if(!p.host) return '';
-      return p.href;
-    }catch(e){ return ''; }
-  }
-
-  function renderShortcuts(){
-    shortcutsEl.innerHTML = '';
-    if(!shortcuts.length){
-      var p = document.createElement('p');
-      p.className = 'empty';
-      p.textContent = '바로가기가 없어요. 아래에서 추가해 주세요.';
-      shortcutsEl.appendChild(p);
-      return;
-    }
-    shortcuts.forEach(function(sc){
-      var card = document.createElement('div');
-      card.className = 'card';
-
-      var head = document.createElement('div');
-      head.className = 'card-head';
-      var title = document.createElement('div');
-      title.className = 'card-title';
-      title.textContent = sc.name;
-      if(sc.builtin){
-        var badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = '기본';
-        title.appendChild(badge);
-      }
-      head.appendChild(title);
-      card.appendChild(head);
-
-      var host = document.createElement('p');
-      host.className = 'sc-host';
-      host.textContent = hostOf(sc.url);
-      card.appendChild(host);
-
-      var actions = document.createElement('div');
-      actions.className = 'actions';
-
-      actions.appendChild(makeButton('열기', 'dark', function(){
-        if(ANDROID && typeof ANDROID.openShortcut === 'function'){
-          ANDROID.openShortcut(sc.url, sc.name);
-        }else{
-          window.open(sc.url, '_blank');
-        }
-      }));
-      actions.appendChild(makeButton('브라우저로', 'light', function(){
-        if(ANDROID && typeof ANDROID.openExternal === 'function'){
-          ANDROID.openExternal(sc.url);
-        }else{
-          window.open(sc.url, '_blank');
-        }
-      }));
-      if(!sc.builtin){
-        actions.appendChild(makeButton('삭제', 'danger', function(){
-          shortcuts = shortcuts.filter(function(x){ return x.id !== sc.id; });
-          saveShortcuts(shortcuts);
-          renderShortcuts();
-          toast('바로가기를 지웠어요');
-        }));
-      }
-      card.appendChild(actions);
-      shortcutsEl.appendChild(card);
-    });
-  }
-
-  document.getElementById('addShortcut').addEventListener('click', function(){
-    var nameEl = document.getElementById('newName');
-    var urlEl = document.getElementById('newUrl');
-    var name = nameEl.value.trim();
-    var url = normalizeUrl(urlEl.value);
-    if(!name){ toast('이름을 적어 주세요'); nameEl.focus(); return; }
-    if(!url){ toast('주소를 https:// 부터 바르게 적어 주세요'); urlEl.focus(); return; }
-    var dup = shortcuts.some(function(x){ return x.url === url; });
-    if(dup){ toast('이미 있는 바로가기예요'); return; }
-    shortcuts.push({id:'u' + Date.now(), name:name, url:url, builtin:false});
-    saveShortcuts(shortcuts);
-    nameEl.value = '';
-    urlEl.value = '';
-    renderShortcuts();
-    toast('바로가기를 추가했어요');
-  });
-
-  // ───────── 하단 탭 ─────────
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
-
+  /* ── 탭 ── */
   function switchTab(name){
-    tabs.forEach(function(t){
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
       t.setAttribute('aria-selected', t.getAttribute('data-tab') === name ? 'true' : 'false');
     });
-    panels.forEach(function(p){
-      p.hidden = p.id !== 'tab-' + name;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-panel'), function(p){
+      if(p.getAttribute('data-panel') === name) p.removeAttribute('hidden');
+      else p.setAttribute('hidden', '');
     });
     window.scrollTo(0, 0);
   }
-
-  tabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      switchTab(t.getAttribute('data-tab'));
-    });
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+    t.addEventListener('click', function(){ switchTab(t.getAttribute('data-tab')); });
   });
 
-  // ───────── 시작 ─────────
+  /* ── 클릭 한곳 모으기 ── */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest ? e.target.closest('[data-action]') : null;
+    if(!el) return;
+    var action = el.getAttribute('data-action');
+
+    if(action === 'cycle-role'){
+      var id = el.getAttribute('data-role');
+      state.roles[id] = STATUS[state.roles[id]].next;
+      updateAll();
+      toast(ROLES[id].name + ' → ' + STATUS[state.roles[id]].label);
+    } else if(action === 'gate-mode'){
+      var gid = el.getAttribute('data-gate');
+      var mode = el.getAttribute('data-mode');
+      state.gates[gid].mode = mode;
+      updateAll();
+      toast((gid === 'g1' ? 'G1 초안 검수' : 'G2 최종 마감') + ' · ' + (mode === 'auto' ? '자동' : '수동') + ' 방식');
+    } else if(action === 'toggle-item'){
+      var gid2 = el.getAttribute('data-gate');
+      var idx = parseInt(el.getAttribute('data-index'), 10);
+      var conf2 = state.gates[gid2];
+      if(conf2.mode !== 'manual'){
+        toast('지금은 자동이에요. 수동으로 바꾸면 직접 체크할 수 있어요.');
+        return;
+      }
+      conf2.manual[idx] = !conf2.manual[idx];
+      updateAll();
+    } else if(action === 'open-order'){
+      openSheet();
+    } else if(action === 'close-sheet'){
+      closeSheet();
+    } else if(action === 'copy-order'){
+      copyText(orderMarkdown(currentOrder(), state), '발주서를 복사했어요');
+    } else if(action === 'copy-pending'){
+      if(pending) copyText(pending.markdown, '발주서를 복사했어요');
+    } else if(action === 'download-order'){
+      downloadText(currentOrder().file, orderMarkdown(currentOrder(), state));
+    } else if(action === 'download-pending'){
+      if(pending) downloadText(pending.file, pending.markdown);
+    } else if(action === 'promote-pending'){
+      promotePending();
+    } else if(action === 'copy-cmd'){
+      var k = parseInt(el.getAttribute('data-key'), 10);
+      if(cmdCache[k]) copyText(cmdCache[k], '지시문을 복사했어요');
+    } else if(action === 'del-log'){
+      try{ localStorage.removeItem(el.getAttribute('data-key')); }catch(err){}
+      renderLog();
+      toast('기록을 지웠어요');
+    }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !document.getElementById('sheetWrap').hidden) closeSheet();
+  });
+
+  /* ── 시작 ── */
+  document.getElementById('targets').addEventListener('click', function(e){
+    var chip = e.target.closest('.chip');
+    if(!chip) return;
+    var on = chip.getAttribute('aria-pressed') === 'true';
+    chip.setAttribute('aria-pressed', on ? 'false' : 'true');
+  });
+
+  document.getElementById('makeCmd').addEventListener('click', function(){
+    var q = document.getElementById('cmdText').value.trim();
+    var targets = Array.prototype.slice.call(document.querySelectorAll('#targets .chip[aria-pressed="true"]'))
+      .map(function(el){ return el.getAttribute('data-target'); });
+    if(!q){ toast('무엇을 시킬지 먼저 적어 주세요'); document.getElementById('cmdText').focus(); return; }
+    if(!targets.length){ toast('보낼 대상을 하나 이상 골라 주세요'); return; }
+    saveRequest(q, targets);
+    renderCmdOut(q, targets);
+    renderLog();
+    toast('지시문을 만들었어요');
+  });
+
+  document.getElementById('makeOrder').addEventListener('click', function(){
+    var titleEl = document.getElementById('newTitle');
+    var title = titleEl.value.trim();
+    if(!title){ toast('주제를 먼저 적어 주세요'); titleEl.focus(); return; }
+    var now = new Date();
+    var o = {
+      title: title,
+      target: document.getElementById('newTarget').value.trim(),
+      deadline: document.getElementById('newDeadline').value.trim(),
+      channel: document.getElementById('newChannel').value.trim(),
+      file: dayKey(now) + '_' + safeTitle(title) + '.md',
+      madeAt: stamp(now),
+      outputs: []
+    };
+    pending = {
+      order: o,
+      file: o.file,
+      madeAt: o.madeAt,
+      markdown: orderMarkdown(o, emptyOrderState())
+    };
+    renderPending();
+    toast('발주서를 만들었어요');
+    var card = document.getElementById('orderResultCard');
+    if(card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  var now = new Date();
+  document.getElementById('todayChip').textContent = (now.getMonth() + 1) + '. ' + now.getDate() + '. 시안';
+  updateAll();
+  renderPending();
   renderLog();
-  renderShortcuts();
-  switchTab('jisi'); // 첫 화면은 항상 지시 탭
 })();
 </script>
 </body>
